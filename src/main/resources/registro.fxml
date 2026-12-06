@@ -1,103 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.layout.AnchorPane?>
-
-<?import javafx.scene.control.TextField?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<AnchorPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="controllers.registroController"
-            prefWidth="800"
-            prefHeight="600"
-            style="-fx-background-color: grey;">
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-    <ImageView fitWidth="100"
-               fitHeight="100"
-               preserveRatio="true"
-               layoutX="50"
-               layoutY="20">
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="controllers.registroController"
+           stylesheets="@CSS/registro.css"
+           styleClass="root-pane">
 
-        <Image url="assets/icons/logo1.png"/>
-        
-    </ImageView>
-    <Label text="Iniciar sesión"
-           layoutX="60"
-           layoutY="120"
-           textFill="white"
-           style="-fx-font-family: 'Times New Roman';
-           -fx-font-size: 25px;"/>
+    <!-- Contenedor principal centrado que se adapta al tamaño de la pantalla -->
+    <VBox spacing="28"
+          alignment="CENTER"
+          maxWidth="820"
+          styleClass="main-container">
 
-    <Label
-        text="Usuario"
-        textFill="white"
-        layoutX="50"
-        layoutY="200"
-        style="-fx-font-family: 'Times New Roman';
-        -fx-font-size: 12px;"/>
+        <!-- Cabecera centrada con logo y título -->
+        <HBox spacing="14" alignment="CENTER">
+            <ImageView fitWidth="84"
+                       fitHeight="84"
+                       preserveRatio="true">
+                <Image url="@assets/icons/logo1.png"/>
+            </ImageView>
+            <Label text="DungeonFightsRPG" styleClass="title-label"/>
+        </HBox>
 
-    <TextField
-        layoutX="50"
-        layoutY="220"
-        style="-fx-font-family: 'Times New Roman';
-    -fx-font-size: 12px;"/>
-    <Label text="Contraseña"
-           textFill="white"
-           layoutX="50"
-           layoutY="250"
-           style="-fx-font-family: 'Times New Roman';
-           -fx-font-size: 12px;"/>
+        <!-- Tarjetas en fila que se adaptan si la ventana es más estrecha -->
+        <HBox spacing="32"
+              alignment="CENTER"
+              styleClass="cards-row">
 
-    <TextField
-            layoutX="50"
-            layoutY="270"
-            style="-fx-font-family: 'Times New Roman';
-            -fx-font-size: 12px;"/>
-    <Button
-    layoutX="80"
-    layoutY="320"
-    style="-fx-font-family: 'Times New Roman';
-            -fx-font-size: 12px;"
-    text="Iniciar sesión"
-    ></Button>
-    <Label text="Registrar usuario"
-           layoutX="300"
-           layoutY="120"
-           textFill="white"
-           style="-fx-font-family: 'Times New Roman';
-           -fx-font-size: 25px;"/>
+            <!-- Tarjeta Iniciar sesión -->
+            <VBox spacing="12"
+                  HBox.hgrow="ALWAYS"
+                  minWidth="280"
+                  maxWidth="380"
+                  styleClass="card-panel">
+                <Label text="Iniciar sesión" styleClass="title-label"/>
 
-    <Label
-            text="Usuario"
-            textFill="white"
-            layoutX="300"
-            layoutY="200"
-            style="-fx-font-family: 'Times New Roman';
-        -fx-font-size: 12px;"/>
+                <VBox spacing="6">
+                    <Label text="Usuario" styleClass="field-label"/>
+                    <TextField fx:id="txtLoginUsuario"
+                               promptText="Introduce tu usuario"
+                               styleClass="custom-input"/>
+                </VBox>
 
-    <TextField
-            layoutX="300"
-            layoutY="220"
-            style="-fx-font-family: 'Times New Roman';
-    -fx-font-size: 12px;"/>
-    <Label text="Contraseña"
-           textFill="white"
-           layoutX="300"
-           layoutY="250"
-           style="-fx-font-family: 'Times New Roman';
-           -fx-font-size: 12px;"/>
+                <VBox spacing="6">
+                    <Label text="Contraseña" styleClass="field-label"/>
+                    <PasswordField fx:id="txtLoginPassword"
+                                   promptText="Introduce tu contraseña"
+                                   styleClass="custom-input"/>
+                </VBox>
 
-    <TextField
-            layoutX="300"
-            layoutY="270"
-            style="-fx-font-family: 'Times New Roman';
-            -fx-font-size: 12px;"/>
-    <Button
-            layoutX="320"
-            layoutY="320"
-            style="-fx-font-family: 'Times New Roman';
-            -fx-font-size: 12px;"
-            text="Registrarse"
-    ></Button>
-</AnchorPane>
+                <Button fx:id="btnLogin"
+                        text="Iniciar sesión"
+                        maxWidth="Infinity"
+                        styleClass="btn-primary">
+                    <VBox.margin>
+                        <Insets top="8"/>
+                    </VBox.margin>
+                </Button>
+            </VBox>
+
+            <!-- Tarjeta Registrar usuario -->
+            <VBox spacing="12"
+                  HBox.hgrow="ALWAYS"
+                  minWidth="280"
+                  maxWidth="380"
+                  styleClass="card-panel">
+                <Label text="Registrar usuario" styleClass="title-label"/>
+
+                <VBox spacing="6">
+                    <Label text="Usuario" styleClass="field-label"/>
+                    <TextField fx:id="txtRegistroUsuario"
+                               promptText="Elige un usuario"
+                               styleClass="custom-input"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Contraseña" styleClass="field-label"/>
+                    <PasswordField fx:id="txtRegistroPassword"
+                                   promptText="Crea una contraseña"
+                                   styleClass="custom-input"/>
+                </VBox>
+
+                <Button fx:id="btnRegistro"
+                        text="Registrarse"
+                        maxWidth="Infinity"
+                        styleClass="btn-secondary">
+                    <VBox.margin>
+                        <Insets top="8"/>
+                    </VBox.margin>
+                </Button>
+            </VBox>
+
+        </HBox>
+    </VBox>
+
+</StackPane>

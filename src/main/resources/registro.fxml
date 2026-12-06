@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
 <AnchorPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="controllers.registroController"
             prefWidth="800"
@@ -53,4 +54,11 @@
             layoutY="270"
             style="-fx-font-family: 'Times New Roman';
             -fx-font-size: 12px;"/>
+    <Button
+    layoutX="80"
+    layoutY="320"
+    style="-fx-font-family: 'Times New Roman';
+            -fx-font-size: 12px;"
+    text="Iniciar sesión"
+    ></Button>
 </AnchorPane>

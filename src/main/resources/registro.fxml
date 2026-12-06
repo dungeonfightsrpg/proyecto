@@ -61,4 +61,43 @@
             -fx-font-size: 12px;"
     text="Iniciar sesión"
     ></Button>
+    <Label text="Registrar usuario"
+           layoutX="300"
+           layoutY="120"
+           textFill="white"
+           style="-fx-font-family: 'Times New Roman';
+           -fx-font-size: 25px;"/>
+
+    <Label
+            text="Usuario"
+            textFill="white"
+            layoutX="300"
+            layoutY="200"
+            style="-fx-font-family: 'Times New Roman';
+        -fx-font-size: 12px;"/>
+
+    <TextField
+            layoutX="300"
+            layoutY="220"
+            style="-fx-font-family: 'Times New Roman';
+    -fx-font-size: 12px;"/>
+    <Label text="Contraseña"
+           textFill="white"
+           layoutX="300"
+           layoutY="250"
+           style="-fx-font-family: 'Times New Roman';
+           -fx-font-size: 12px;"/>
+
+    <TextField
+            layoutX="300"
+            layoutY="270"
+            style="-fx-font-family: 'Times New Roman';
+            -fx-font-size: 12px;"/>
+    <Button
+            layoutX="320"
+            layoutY="320"
+            style="-fx-font-family: 'Times New Roman';
+            -fx-font-size: 12px;"
+            text="Registrarse"
+    ></Button>
 </AnchorPane>

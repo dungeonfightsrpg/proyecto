@@ -36,5 +36,35 @@ open class jugadoresClass (
         get() = danoProperty.get()
         set(value) = danoProperty.set(value.coerceAtLeast(0))
 
+    // Sube nivel y suma 1 a sius estats
+    fun subirNivel(cantidad: Int = 1) {
+        require(cantidad > 0) {" Es menos que 0 tiene que ser mas" }
+        nivel += cantidad
+        vidaMaxima += cantidad
+        vida += cantidad
+        dano += cantidad
+    }
 
+
+
+    fun ganarOro(cantidad: Int) {
+        if (cantidad > 0) oro += cantidad
+    }
+
+    fun recibirDano(cantidad: Int) {
+        if (cantidad > 0) vida -= cantidad
+    }
+
+    // Restaura la vida al terminar o salir de la partida
+    fun finalizarPartida() {
+        vida = vidaMaxima
+    }
 }
+
+//clase de el protagonista por ahora solo pongo 1 personaje con sus estats
+class Caballero(nombre: String = "Caballero") : jugadoresClass(
+    nombre = nombre,
+    rol = "Caballero",
+    vidaMaximainicial = 22,
+    danoInicial = 7
+)

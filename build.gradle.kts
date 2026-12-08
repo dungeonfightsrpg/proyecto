@@ -38,4 +38,7 @@ kotlin {
 }
 dependencies {
     implementation(kotlin("stdlib"))
+
+        implementation("com.google.code.gson:gson:2.11.0")
+
 }

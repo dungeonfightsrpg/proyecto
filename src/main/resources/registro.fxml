@@ -102,6 +102,11 @@
             </VBox>
 
         </HBox>
+
+        <Label fx:id="lblEstado"
+               text=""
+               wrapText="true"
+               styleClass="field-label"/>
     </VBox>
 
 </StackPane>

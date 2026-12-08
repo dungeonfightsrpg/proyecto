@@ -1,0 +1,20 @@
+[
+  {
+    "nombre": "HOLA",
+    "password": "igor",
+    "rol": "Caballero",
+    "nivel": 0,
+    "oro": 0,
+    "dano": 0,
+    "vidaMaxima": 0
+  },
+  {
+    "nombre": "Igor",
+    "password": "Igor",
+    "rol": "Caballero",
+    "nivel": 0,
+    "oro": 0,
+    "dano": 0,
+    "vidaMaxima": 0
+  }
+]

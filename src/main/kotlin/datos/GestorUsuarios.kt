@@ -14,7 +14,8 @@ data class UsuarioGuardado(
     val nivel: Int = 0,
     val oro: Int = 0,
     val dano: Int = 0,
-    val vidaMaxima: Int = 0
+    val vidaMaxima: Int = 0,
+    val rondaMaxima: Int = 1
 )
 
 // Convierte los datos guardados en un personaje jugable
@@ -25,6 +26,7 @@ fun UsuarioGuardado.toJugador(): jugadoresClass {
     personaje.dano = if (dano > 0) dano else personaje.dano
     personaje.vidaMaxima = if (vidaMaxima > 0) vidaMaxima else personaje.vidaMaxima
     personaje.vida = personaje.vidaMaxima
+    personaje.rondaMaxima = rondaMaxima.coerceAtLeast(1)
     return personaje
 }
 
@@ -58,7 +60,8 @@ class GestorUsuarios {
             nivel = 0,
             oro = 0,
             dano = 0,
-            vidaMaxima = 0
+            vidaMaxima = 0,
+            rondaMaxima = 1
         )
 
         lista.add(nuevo)
@@ -82,13 +85,16 @@ class GestorUsuarios {
         val index = lista.indexOfFirst { it.nombre.equals(jugador.nombre, ignoreCase = true) }
         if (index != -1) {
             val actual = lista[index]
+            val mejorRonda = maxOf(actual.rondaMaxima, jugador.rondaMaxima)
+            jugador.rondaMaxima = mejorRonda
             lista[index] = actual.copy(
                 //datos a guardar
                 rol = jugador.rol,
                 nivel = jugador.nivel,
                 oro = jugador.oro,
                 dano = jugador.dano,
-                vidaMaxima = jugador.vidaMaxima
+                vidaMaxima = jugador.vidaMaxima ,
+                rondaMaxima = mejorRonda
             )
             guardarTodo(lista)
         }
@@ -126,7 +132,7 @@ class GestorUsuarios {
             .filter { it.isNotBlank() }
             .mapNotNull { linea ->
                 val partes = linea.split(";")
-                //divido por partes y reivos que esten todas
+                //dividido en partes para leer
                 if (partes.size >= 7) {
                     UsuarioGuardado(
                         nombre = partes[0],
@@ -135,7 +141,8 @@ class GestorUsuarios {
                         nivel = partes[3].toIntOrNull() ?: 0,
                         oro = partes[4].toIntOrNull() ?: 0,
                         dano = partes[5].toIntOrNull() ?: 0,
-                        vidaMaxima = partes[6].toIntOrNull() ?: 0
+                        vidaMaxima = partes[6].toIntOrNull() ?: 0,
+                        rondaMaxima = partes.getOrNull(7)?.toIntOrNull()?.coerceAtLeast(1) ?: 1
                     )
                 } else null
             }

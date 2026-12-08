@@ -22,7 +22,7 @@
 
         <HBox spacing="20" alignment="CENTER" styleClass="cards-row">
             <Label fx:id="lblOleada" text="Oleada 1" styleClass="field-label"/>
-            <Label fx:id="lblStatsJugador" text="Nv. 1  Oro: 0" styleClass="field-label"/>
+            <Label fx:id="lblStatsJugador" text="Nv. 1  Oro: 0 ronda maxima: 1" styleClass="field-label"/>
         </HBox>
 
         <!-- Caballero y enemigo frente a frente -->

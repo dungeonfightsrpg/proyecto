@@ -7,7 +7,9 @@ open class jugadoresClass (
     vidaMaximainicial: Int,
     nivelInicial: Int = 1,
     oroInicial: Int = 0,
-    danoInicial: Int
+    danoInicial: Int,
+    rondaMaximaInicial: Int = 1
+
 ) {
     // variables para llamar desde el javafx
     val vidaMaximaProperty = SimpleIntegerProperty(vidaMaximainicial)
@@ -15,6 +17,7 @@ open class jugadoresClass (
     val nivelProperty = SimpleIntegerProperty(nivelInicial)
     val oroProperty = SimpleIntegerProperty(oroInicial)
     val danoProperty = SimpleIntegerProperty(danoInicial)
+    val rondaMaximaProperty = SimpleIntegerProperty(rondaMaximaInicial)
 
     var vidaMaxima: Int
         get() = vidaMaximaProperty.get()
@@ -35,7 +38,16 @@ open class jugadoresClass (
     var dano: Int
         get() = danoProperty.get()
         set(value) = danoProperty.set(value.coerceAtLeast(0))
+    var rondaMaxima: Int
+        get() = rondaMaximaProperty.get()
+        set(value) = rondaMaximaProperty.set(value.coerceAtLeast(1))
 
+
+    fun registrarRonda(rondaAlcanzada: Int) {
+        if (rondaAlcanzada > rondaMaxima) {
+            rondaMaxima = rondaAlcanzada
+        }
+    }
     // Sube nivel y suma 1 a sius estats
     fun subirNivel(cantidad: Int = 1) {
         require(cantidad > 0) {" Es menos que 0 tiene que ser mas" }
@@ -65,6 +77,6 @@ open class jugadoresClass (
 class Caballero(nombre: String = "Caballero") : jugadoresClass(
     nombre = nombre,
     rol = "Caballero",
-    vidaMaximainicial = 22,
+    vidaMaximainicial = 20,
     danoInicial = 7
 )

@@ -1,37 +1,62 @@
 package Class
-//llamno a jugadores clase para usar algunas funciones
+
 import jugadoresClass
-open class EnemigoClass(
+
+open class EnemigosClass(
     val nombre: String,
     var vida: Int,
-    open var dano: Int,
+    var dano: Int,
     val recompensaOro: Int
 ) {
-
-    //verifico que el enemigo este vivio mirando si vida es mayor que 0
     val estaVivo: Boolean
         get() = vida > 0
 
     open fun atacar(objetivo: jugadoresClass) {
-        if (estaVivo) objetivo.recibirDano(dano)
+        if (estaVivo) {
+            objetivo.recibirDano(dano)
+        }
     }
 
     fun recibirDano(cantidad: Int) {
-        if (cantidad > 0) vida = (vida - cantidad).coerceAtLeast(0)
+        if (cantidad > 0) {
+            vida = (vida - cantidad).coerceAtLeast(0)
+        }
     }
 }
-//ENEMIGOS actuales
 
-class Esqueleto(ronda: Int = 1) : EnemigoClass(
+class Esqueleto(ronda: Int = 1) : EnemigosClass(
     nombre = "Esqueleto",
-    vida = 8 + (ronda - 1) * 2,
-    dano = 2 + (ronda - 1),
-    recompensaOro = 5 + ronda * 2
+    vida = 15,
+    dano = 9,
+    recompensaOro = 5
 )
 
-class Zombi(ronda: Int = 1) : EnemigoClass(
+class Zombi(ronda: Int = 1) : EnemigosClass(
     nombre = "Zombi",
-    vida = 12 + (ronda - 1) * 3,
-    dano = 1 + (ronda - 1),
-    recompensaOro = 6 + ronda * 2
+    vida = 18,
+    dano = 6,
+    recompensaOro = 6
 )
+
+class DuendeIgnifugo(ronda: Int = 1) : EnemigosClass(
+    nombre = "Duende ignifugo",
+    vida = 20,
+    dano = 10,
+    recompensaOro = 8
+)
+
+class DuendeTonto(ronda: Int = 1) : EnemigosClass(
+    nombre = "Duende tonto",
+    vida = 5,
+    dano = 3,
+    recompensaOro = 1
+)
+
+fun crearEnemigoAleatorio(ronda: Int = 1): EnemigosClass {
+    return when ((1..4).random()) {
+        1 -> Esqueleto(ronda)
+        2 -> Zombi(ronda)
+        3 -> DuendeIgnifugo(ronda)
+        else -> DuendeTonto(ronda)
+    }
+}

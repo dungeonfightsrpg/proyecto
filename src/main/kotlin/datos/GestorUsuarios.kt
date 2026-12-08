@@ -52,7 +52,7 @@ class GestorUsuarios {
         if (lista.any { it.nombre.equals(limpio, ignoreCase = true) }) {
             return false to "Ese nombre de usuario ya existe."
         }
-
+//las variables que guardare en el json con un valor por defecto
         val nuevo = UsuarioGuardado(
             nombre = limpio,
             password = password,

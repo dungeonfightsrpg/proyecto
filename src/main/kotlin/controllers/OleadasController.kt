@@ -7,6 +7,7 @@ import Class.EnemigosClass
 import Class.Esqueleto
 import Class.GestorCombate
 import Class.GestorUsuarios
+import Class.PrincipeDiablo
 import Class.Zombi
 import javafx.fxml.FXML
 import javafx.scene.control.Button
@@ -31,6 +32,8 @@ class OleadasController {
 
     @FXML private lateinit var lblMensaje: Label
     @FXML private lateinit var btnAtacar: Button
+    @FXML private lateinit var btnAtacarespecial: Button
+
     @FXML private lateinit var btnSalir: Button
 
     private lateinit var jugador: jugadoresClass
@@ -61,6 +64,18 @@ class OleadasController {
 
         if (gestor.combateTerminado) {
             btnAtacar.isDisable = true
+            gestorUsuarios.actualizarStats(jugador)
+        }
+    }
+    @FXML
+    private fun onAtacarespecial() {
+        if (!::gestor.isInitialized) return
+
+        lblMensaje.text = gestor.atacarEspecial()
+        actualizarVista()
+
+        if (gestor.combateTerminado) {
+            btnAtacarespecial.isDisable = true
             gestorUsuarios.actualizarStats(jugador)
         }
     }
@@ -104,6 +119,7 @@ class OleadasController {
             is Zombi -> "/assets/Caracters/zombi.png"
             is DuendeIgnifugo -> "/assets/Caracters/duende_ignifugo.png"
             is DuendeTonto -> "/assets/Caracters/duende_tonto.png"
+            is PrincipeDiablo -> "/assets/Caracters/principediablo.png"
             else -> "/assets/Caracters/esqueleto.png"
         }
         val url = javaClass.getResource(ruta)

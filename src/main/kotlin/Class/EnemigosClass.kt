@@ -48,15 +48,22 @@ class DuendeIgnifugo(ronda: Int = 1) : EnemigosClass(
 class DuendeTonto(ronda: Int = 1) : EnemigosClass(
     nombre = "Duende tonto",
     vida = 5,
-    dano = 3,
+    dano = 2,
+    recompensaOro = 18
+)
+class PrincipeDiablo(ronda: Int = 1) : EnemigosClass(
+    nombre = "Principe diablillo",
+    vida = 25,
+    dano = 13,
     recompensaOro = 1
 )
 
 fun crearEnemigoAleatorio(ronda: Int = 1): EnemigosClass {
-    return when ((1..4).random()) {
+    return when ((1..5).random()) {
         1 -> Esqueleto(ronda)
         2 -> Zombi(ronda)
         3 -> DuendeIgnifugo(ronda)
+        5-> PrincipeDiablo(ronda)
         else -> DuendeTonto(ronda)
     }
 }

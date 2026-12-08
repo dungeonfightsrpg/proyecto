@@ -51,6 +51,9 @@
 
             <HBox spacing="20" alignment="CENTER">
                 <Button fx:id="btnAtacar" text="Atacar" onAction="#onAtacar" styleClass="btn-primary"/>
+                <Button fx:id="btnAtacarEspecial" text="Atacaque especial" onAction="#onAtacarespecial" styleClass="btn-primary"/>
+
+
                 <Button fx:id="btnSalir" text="Salir" onAction="#onSalir" styleClass="btn-secondary"/>
             </HBox>
         </VBox>

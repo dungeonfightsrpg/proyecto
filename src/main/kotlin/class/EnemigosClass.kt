@@ -1,6 +1,6 @@
-package Class
+package `class`
 
-import jugadoresClass
+import `class`.jugadoresClass
 
 open class EnemigosClass(
     val nombre: String,

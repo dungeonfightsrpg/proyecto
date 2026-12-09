@@ -1,5 +1,6 @@
+package `class`
+
 import javafx.beans.property.SimpleIntegerProperty
-import kotlin.random.Random
 
 open class jugadoresClass (
     val nombre: String,

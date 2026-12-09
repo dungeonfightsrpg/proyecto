@@ -1,6 +1,6 @@
-package Class
+package `class`
 
-import jugadoresClass
+import `class`.jugadoresClass
 import kotlin.math.roundToInt
 
 // Lleva las rondas y el turno de pegar

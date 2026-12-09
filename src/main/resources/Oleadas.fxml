@@ -14,10 +14,9 @@
            stylesheets="@CSS/Oleadas.css"
            styleClass="root-pane">
 
-    <!-- Contenedor principal centrado -->
     <VBox spacing="24"
           alignment="CENTER"
-          maxWidth="820"
+          maxWidth="1100"
           styleClass="main-container">
 
         <Label text="DungeonFightsRPG" styleClass="title-label"/>
@@ -27,25 +26,23 @@
             <Label fx:id="lblStatsJugador" text="Nv. 1  Oro: 0 ronda maxima: 1" styleClass="field-label"/>
         </HBox>
 
-        <!-- Caballero y enemigo frente a frente -->
         <HBox spacing="48" alignment="CENTER" styleClass="cards-row">
 
-            <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS" minWidth="240" maxWidth="360" styleClass="card-panel">
-                <ImageView fx:id="imgJugador" fitWidth="140" fitHeight="140" preserveRatio="true"/>
+            <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS" minWidth="320" maxWidth="450" styleClass="card-panel">
+                <ImageView fx:id="imgJugador" fitWidth="200" fitHeight="200" preserveRatio="true"/>
                 <Label fx:id="lblNombreJugador" text="Caballero" styleClass="title-label"/>
                 <Label fx:id="lblVidaJugador" text="Vida: 0/0" styleClass="field-label"/>
             </VBox>
 
-            <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS" minWidth="240" maxWidth="360" styleClass="card-panel">
-                <ImageView fx:id="imgEnemigo" fitWidth="140" fitHeight="140" preserveRatio="true"/>
+            <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS" minWidth="320" maxWidth="450" styleClass="card-panel">
+                <ImageView fx:id="imgEnemigo" fitWidth="200" fitHeight="200" preserveRatio="true"/>
                 <Label fx:id="lblNombreEnemigo" text="Enemigo" styleClass="title-label"/>
                 <Label fx:id="lblVidaEnemigo" text="Vida: 0" styleClass="field-label"/>
             </VBox>
 
         </HBox>
 
-        <!-- Texto del turno y botones Atacar / Salir -->
-        <VBox spacing="14" alignment="CENTER" maxWidth="760" styleClass="card-panel">
+        <VBox spacing="14" alignment="CENTER" maxWidth="940" styleClass="card-panel">
             <Label fx:id="lblMensaje"
                    text="Empieza el combate por oleadas"
                    wrapText="true"
@@ -54,7 +51,6 @@
             <HBox spacing="20" alignment="CENTER">
                 <Button fx:id="btnAtacar" text="Atacar" onAction="#onAtacar" styleClass="btn-primary"/>
                 <Button fx:id="btnAtacarEspecial" text="Atacaque especial" onAction="#onAtacarespecial" styleClass="btn-primary"/>
-
 
                 <Button fx:id="btnSalir" text="Salir" onAction="#onSalir" styleClass="btn-secondary"/>
             </HBox>

@@ -1,14 +1,14 @@
 package controllers
 
-import Caballero
-import Class.DuendeIgnifugo
-import Class.DuendeTonto
-import Class.EnemigosClass
-import Class.Esqueleto
-import Class.GestorCombate
-import Class.GestorUsuarios
-import Class.PrincipeDiablo
-import Class.Zombi
+import `class`.Caballero
+import `class`.DuendeIgnifugo
+import `class`.DuendeTonto
+import `class`.EnemigosClass
+import `class`.Esqueleto
+import `class`.GestorCombate
+import datos.GestorUsuarios
+import `class`.PrincipeDiablo
+import `class`.Zombi
 import javafx.fxml.FXML
 import javafx.fxml.FXMLLoader
 import javafx.scene.Parent
@@ -18,7 +18,7 @@ import javafx.scene.control.Label
 import javafx.scene.image.Image
 import javafx.scene.image.ImageView
 import javafx.stage.Stage
-import jugadoresClass
+import `class`.jugadoresClass
 
 class OleadasController {
 
@@ -91,8 +91,15 @@ class OleadasController {
         }
         val loader = FXMLLoader(javaClass.getResource("/principal.fxml"))
         val root = loader.load<Parent>()
+
+        val principalController = loader.getController<PrincipalController>()
+        if (::jugador.isInitialized) {
+            principalController.jugador = jugador
+        }
+
         val stage = btnSalir.scene.window as Stage
         stage.scene = Scene(root, 1920.0, 1080.0)
+        root.requestLayout()
         stage.show()
     }
 

@@ -23,7 +23,7 @@
     prefWidth="1920"
     prefHeight="1080"
     spacing="20.0"
-    alignment="TOP_CENTER"
+    alignment="CENTER"
     stylesheets="@CSS/principal.css"
     style="-fx-background-color: #1A1412;">
 

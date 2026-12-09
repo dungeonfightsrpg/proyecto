@@ -19,32 +19,28 @@
            stylesheets="@CSS/registro.css"
            styleClass="root-pane">
 
-    <!-- Contenedor principal centrado que se adapta al tamaño de la pantalla -->
     <VBox spacing="28"
           alignment="CENTER"
-          maxWidth="820"
+          maxWidth="1000"
           styleClass="main-container">
 
-        <!-- Cabecera centrada con logo y título -->
         <HBox spacing="14" alignment="CENTER">
-            <ImageView fitWidth="84"
-                       fitHeight="84"
+            <ImageView fitWidth="100"
+                       fitHeight="100"
                        preserveRatio="true">
                 <Image url="@assets/icons/logo1.png"/>
             </ImageView>
             <Label text="DungeonFightsRPG" styleClass="title-label"/>
         </HBox>
 
-        <!-- Tarjetas en fila que se adaptan si la ventana es más estrecha -->
         <HBox spacing="32"
               alignment="CENTER"
               styleClass="cards-row">
 
-            <!-- Tarjeta Iniciar sesión -->
             <VBox spacing="12"
                   HBox.hgrow="ALWAYS"
-                  minWidth="280"
-                  maxWidth="380"
+                  minWidth="340"
+                  maxWidth="440"
                   styleClass="card-panel">
                 <Label text="Iniciar sesión" styleClass="title-label"/>
 
@@ -72,11 +68,10 @@
                 </Button>
             </VBox>
 
-            <!-- Tarjeta Registrar usuario -->
             <VBox spacing="12"
                   HBox.hgrow="ALWAYS"
-                  minWidth="280"
-                  maxWidth="380"
+                  minWidth="340"
+                  maxWidth="440"
                   styleClass="card-panel">
                 <Label text="Registrar usuario" styleClass="title-label"/>
 

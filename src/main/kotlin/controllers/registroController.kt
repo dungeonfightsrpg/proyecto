@@ -1,7 +1,7 @@
 package controllers
 
-import Class.GestorUsuarios
-import Class.toJugador
+import datos.GestorUsuarios
+import datos.toJugador
 import javafx.fxml.FXML
 import javafx.fxml.FXMLLoader
 import javafx.geometry.Pos
@@ -39,6 +39,12 @@ class registroController {
     fun initialize() {
         btnLogin.setOnAction { manejarLogin() }
         btnRegistro.setOnAction { manejarRegistro() }
+
+        txtLoginUsuario.setOnAction { manejarLogin() }
+        txtLoginPassword.setOnAction { manejarLogin() }
+
+        txtRegistroUsuario.setOnAction { manejarRegistro() }
+        txtRegistroPassword.setOnAction { manejarRegistro() }
 
         txtLoginUsuario.textProperty().addListener { _, _, newValue -> comprobar67(newValue) }
         txtRegistroUsuario.textProperty().addListener { _, _, newValue -> comprobar67(newValue) }
@@ -120,8 +126,12 @@ class registroController {
             val loader = FXMLLoader(javaClass.getResource("/principal.fxml"))
             val root = loader.load<Parent>()
 
+            val principalController = loader.getController<PrincipalController>()
+            principalController.jugador = jugador
+
             val stage = btnLogin.scene.window as Stage
             stage.scene = Scene(root, 1920.0, 1080.0)
+            root.requestLayout()
             stage.show()
         } else {
             lblEstado.text = "Usuario o contrasena incorrectos"

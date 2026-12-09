@@ -22,8 +22,8 @@
     fx:controller="controllers.PrincipalController"
     prefWidth="1920"
     prefHeight="1080"
-    spacing="20.0"
-    alignment="TOP_CENTER"
+    spacing="24.0"
+    alignment="CENTER"
     stylesheets="@CSS/principal.css"
     style="-fx-background-color: #1A1412;">
 

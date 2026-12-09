@@ -1,10 +1,10 @@
-package Class
-import Caballero
+package datos
 
+import `class`.Caballero
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import java.io.File
-import jugadoresClass
+import `class`.jugadoresClass
 
 // Datos que se guardan en JSON y CSV
 data class UsuarioGuardado(
@@ -102,14 +102,12 @@ class GestorUsuarios {
 
     // Guarda en los dos formatos a la vez
     private fun guardarTodo(lista: List<UsuarioGuardado>) {
-        //guardo en formato gson
         archivoJson.writeText(gson.toJson(lista))
 
-        val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima")
+        val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima")
         for (u in lista) {
-            lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima}")
+            lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima}")
         }
-        //guardo en formato csv
         archivoCsv.writeText(lineasCsv.joinToString("\n"))
     }
 

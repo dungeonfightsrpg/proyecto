@@ -1,4 +1,4 @@
-nombre;password;rol;nivel;oro;dano;vidaMaxima
-HOLA;igor;Caballero;0;0;0;0
-Igor;Igor;Caballero;26;310;32;47
-Jordi;EwnizEv5;Caballero;9;107;15;28
+nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima
+HOLA;igor;Caballero;0;0;0;0;0
+Igor;Igor;Caballero;26;310;32;47;12
+Jordi;EwnizEv5;Caballero;201;2090;207;220;55

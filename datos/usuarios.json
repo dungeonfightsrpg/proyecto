@@ -18,5 +18,15 @@
     "dano": 32,
     "vidaMaxima": 47,
     "rondaMaxima": 12
+  },
+  {
+    "nombre": "Jordi",
+    "password": "EwnizEv5",
+    "rol": "Caballero",
+    "nivel": 9,
+    "oro": 107,
+    "dano": 15,
+    "vidaMaxima": 28,
+    "rondaMaxima": 6
   }
 ]

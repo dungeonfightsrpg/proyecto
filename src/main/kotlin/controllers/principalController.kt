@@ -20,6 +20,7 @@ class PrincipalController {
             val stage = (event.source as Node).scene.window as Stage
             
             val scene = Scene(root)
+            stage.scene = scene
             stage.show()
             
         } catch (e: Exception) {
@@ -43,7 +44,7 @@ class PrincipalController {
     }
     fun actOleadas(event: ActionEvent) {
     
-        cambiarPantalla(event, "FALTA POR HACER")
+        cambiarPantalla(event, "/Oleadas.fxml")
     
     }
     fun actCerrarSesion(event: ActionEvent) {

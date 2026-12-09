@@ -20,6 +20,8 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml"
     fx:controller="controllers.PrincipalController"
+    prefWidth="1920"
+    prefHeight="1080"
     spacing="20.0"
     alignment="TOP_CENTER"
     stylesheets="@CSS/principal.css"

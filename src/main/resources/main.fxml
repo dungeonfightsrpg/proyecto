@@ -21,8 +21,8 @@
 <AnchorPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="controllers.MainController"
             fx:id="mainBox"
-            prefWidth="800"
-            prefHeight="600">
+            prefWidth="1920"
+            prefHeight="1080">
 
     <Label text="Dungeon Fights RPG"
            layoutX="300"

@@ -13,6 +13,9 @@
 
 <StackPane xmlns:fx="http://javafx.com/fxml"
            fx:controller="controllers.registroController"
+           fx:id="rootPane"
+           prefWidth="1920"
+           prefHeight="1080"
            stylesheets="@CSS/registro.css"
            styleClass="root-pane">
 

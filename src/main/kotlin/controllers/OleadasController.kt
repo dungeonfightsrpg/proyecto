@@ -10,6 +10,9 @@ import Class.GestorUsuarios
 import Class.PrincipeDiablo
 import Class.Zombi
 import javafx.fxml.FXML
+import javafx.fxml.FXMLLoader
+import javafx.scene.Parent
+import javafx.scene.Scene
 import javafx.scene.control.Button
 import javafx.scene.control.Label
 import javafx.scene.image.Image
@@ -86,8 +89,11 @@ class OleadasController {
             gestor.salirPartida()
             gestorUsuarios.actualizarStats(jugador)
         }
+        val loader = FXMLLoader(javaClass.getResource("/principal.fxml"))
+        val root = loader.load<Parent>()
         val stage = btnSalir.scene.window as Stage
-        stage.close()
+        stage.scene = Scene(root, 1920.0, 1080.0)
+        stage.show()
     }
 
     private fun actualizarVista() {

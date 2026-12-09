@@ -9,6 +9,8 @@
 
 <StackPane xmlns:fx="http://javafx.com/fxml"
            fx:controller="controllers.OleadasController"
+           prefWidth="1920"
+           prefHeight="1080"
            stylesheets="@CSS/Oleadas.css"
            styleClass="root-pane">
 

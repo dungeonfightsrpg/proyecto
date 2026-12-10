@@ -27,21 +27,21 @@ open class EnemigosClass(
 class Esqueleto(ronda: Int = 1) : EnemigosClass(
     nombre = "Esqueleto",
     vida = 15,
-    dano = 9,
-    recompensaOro = 5
+    dano = (7..10).random(),
+    recompensaOro = (4..10).random()
 )
 
 class Zombi(ronda: Int = 1) : EnemigosClass(
     nombre = "Zombi",
-    vida = 18,
+    vida = (16..19).random(),
     dano = 6,
-    recompensaOro = 6
+    recompensaOro = (8..11).random()
 )
 
 class DuendeIgnifugo(ronda: Int = 1) : EnemigosClass(
     nombre = "Duende ignifugo",
     vida = 20,
-    dano = 10,
+    dano = 9,
     recompensaOro = 8
 )
 
@@ -49,21 +49,45 @@ class DuendeTonto(ronda: Int = 1) : EnemigosClass(
     nombre = "Duende tonto",
     vida = 5,
     dano = 2,
-    recompensaOro = 18
+    recompensaOro = 1
 )
 class PrincipeDiablo(ronda: Int = 1) : EnemigosClass(
     nombre = "Principe diablillo",
     vida = 25,
-    dano = 13,
-    recompensaOro = 1
+    dano = 9,
+    recompensaOro = 19
 )
 
+class Minotauro(ronda: Int = 1) : EnemigosClass(
+    nombre = "Minotauro",
+    vida = 35,
+    dano = 5,
+    recompensaOro = 22
+)
+class EspejoMaldito(ronda: Int = 1) : EnemigosClass(
+    nombre = "Espejo Maldito",
+    vida = (20..23).random(),
+    dano = (5..16).random(),
+    recompensaOro = (19..25).random()
+)
+
+class SlimeBasura(ronda: Int = 1) : EnemigosClass(
+    nombre = "Slime de basura",
+    vida = (5..11).random(),
+    dano = (3..5).random(),
+    recompensaOro = (4..6).random()
+)
+
+
+
 fun crearEnemigoAleatorio(ronda: Int = 1): EnemigosClass {
-    return when ((1..5).random()) {
+    return when ((1..6).random()) {
         1 -> Esqueleto(ronda)
         2 -> Zombi(ronda)
         3 -> DuendeIgnifugo(ronda)
         5-> PrincipeDiablo(ronda)
+        6-> Minotauro(ronda)
+        7-> SlimeBasura(ronda)
         else -> DuendeTonto(ronda)
     }
 }

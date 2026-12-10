@@ -19,14 +19,14 @@
 <?import javafx.scene.image.ImageView?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
-    fx:controller="controllers.PrincipalController"
+    fx:controller="controllers.tiendaController"
     prefWidth="1920"
     prefHeight="1080"
-    spacing="20.0"
+    spacing="5.0"
     alignment="CENTER"
-    stylesheets="@CSS/principal.css"
-    style="-fx-background-color: #1A1412;">
+    stylesheets="@CSS/tienda.css"
+    style="-fx-background-color: #4169E1;">
 
-    <Label text="funciona!!!" />
+    <Label text="Tienda" styleClass="title-label"/>
 
 </VBox>

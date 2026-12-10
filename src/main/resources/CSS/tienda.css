@@ -1,0 +1,18 @@
+.root-pane {
+    -fx-background-color: linear-gradient(to bottom right, #4169E1, #4169E1);
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 14px;
+
+}
+
+.main-container {
+    -fx-padding: 16px;
+}
+
+.title-label {
+
+    -fx-color: #000000;
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 51px;
+    -fx-font-weight: bold;
+}

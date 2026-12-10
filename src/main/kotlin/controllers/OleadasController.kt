@@ -4,10 +4,13 @@ import `class`.Caballero
 import `class`.DuendeIgnifugo
 import `class`.DuendeTonto
 import `class`.EnemigosClass
+import `class`.EspejoMaldito
 import `class`.Esqueleto
 import `class`.GestorCombate
+import `class`.Minotauro
 import datos.GestorUsuarios
 import `class`.PrincipeDiablo
+import `class`.SlimeBasura
 import `class`.Zombi
 import javafx.fxml.FXML
 import javafx.fxml.FXMLLoader
@@ -133,6 +136,9 @@ class OleadasController {
             is DuendeIgnifugo -> "/assets/Caracters/duende_ignifugo.png"
             is DuendeTonto -> "/assets/Caracters/duende_tonto.png"
             is PrincipeDiablo -> "/assets/Caracters/principediablo.png"
+            is Minotauro -> "/assets/Caracters/minotauro.png"
+            is EspejoMaldito -> "/assets/Caracters/spejo_maldito.png"
+            is SlimeBasura -> "/assets/Caracters/slimebasura.png"
             else -> "/assets/Caracters/esqueleto.png"
         }
         val url = javaClass.getResource(ruta)

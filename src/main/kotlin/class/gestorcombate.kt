@@ -43,7 +43,7 @@ class GestorCombate(
         when (random) {
             // Elige un numero random de la variable random y escoge si aciertas y con cuanta fuerza le das o si fallas
             1 -> {
-                val danoCritico = (jugador.dano * 1.3).toInt().coerceAtLeast(1)
+                val danoCritico = (jugador.dano * 1.5).toInt().coerceAtLeast(1)
                 enemigoActual.recibirDano(danoCritico)
                 log.append("${jugador.nombre} Has echo un ataque critico pega $danoCritico de dano. ")
             }

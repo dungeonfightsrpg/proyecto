@@ -28,7 +28,7 @@ open class EnemigosClass(
 class Esqueleto(ronda: Int = 1) : EnemigosClass(
     nombre = "Esqueleto",
     vida = 15,
-    dano = (7..10).random(),
+    dano = (6..9).random(),
     recompensaOro = (4..10).random(),
     frase = "*CLINK CLINK"
 )
@@ -36,7 +36,7 @@ class Esqueleto(ronda: Int = 1) : EnemigosClass(
 class Zombi(ronda: Int = 1) : EnemigosClass(
     nombre = "Zombi",
     vida = (16..19).random(),
-    dano = 6,
+    dano = 5,
     recompensaOro = (8..11).random(),
     frase = "GRR GRRR"
 )
@@ -59,7 +59,7 @@ class DuendeTonto(ronda: Int = 1) : EnemigosClass(
 class PrincipeDiablo(ronda: Int = 1) : EnemigosClass(
     nombre = "Principe diablillo",
     vida = 25,
-    dano = 9,
+    dano = 7,
     recompensaOro = 19,
     frase = "Jajajaja"
 )
@@ -67,14 +67,14 @@ class PrincipeDiablo(ronda: Int = 1) : EnemigosClass(
 class Minotauro(ronda: Int = 1) : EnemigosClass(
     nombre = "Minotauro",
     vida = 35,
-    dano = 5,
+    dano = 4,
     recompensaOro = 22,
     frase = "bffff bfff"
 )
 class EspejoMaldito(ronda: Int = 1) : EnemigosClass(
     nombre = "Espejo Maldito",
     vida = (20..23).random(),
-    dano = (5..16).random(),
+    dano = (5..12).random(),
     recompensaOro = (19..25).random(),
     frase = "Soy tu"
 )

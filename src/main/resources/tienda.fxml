@@ -49,7 +49,7 @@
             <Label text="Pociones de Vida" styleClass="section-title"/>
 
             <VBox spacing="10.0" alignment="CENTER" styleClass="item-card">
-                <Label text="Poción Menor (+10 HP)" styleClass="item-title"/>
+                <Label text="Pocion +10 HP" styleClass="item-title"/>
                 <Label text="Cura 10 puntos de vida" styleClass="item-desc"/>
                 <Label fx:id="lblPociones" text="Pociones: 0" styleClass="item-desc"/>
                 <Button text="Comprar Poción (25 Oro)" onAction="#comprarPocion" styleClass="buy-button"/>
@@ -73,7 +73,7 @@
             <VBox spacing="10.0" alignment="CENTER" styleClass="item-card">
                 <ImageView fitWidth="120" fitHeight="120" preserveRatio="true">
                     <image>
-                        <Image url="@/assets/Caracters/principediablo.png"/>
+                        <Image url="@/assets/Caracters/tripleT.png"/>
                     </image>
                 </ImageView>
                 <Label text="Triple T" styleClass="item-title"/>
@@ -85,7 +85,7 @@
     </HBox>
 
     <HBox alignment="CENTER">
-        <Button text="Salir al menú principal" onAction="#volverAlMenu" styleClass="exit-button"/>
+        <Button text="Salir al menu principal" onAction="#volverAlMenu" styleClass="exit-button"/>
     </HBox>
 
 </VBox>

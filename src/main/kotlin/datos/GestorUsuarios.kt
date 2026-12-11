@@ -1,10 +1,11 @@
 package datos
 
 import `class`.Caballero
+import `class`.TripleT
+import `class`.jugadoresClass
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import java.io.File
-import `class`.jugadoresClass
 
 // Datos que se guardan en JSON y CSV
 data class UsuarioGuardado(
@@ -15,18 +16,24 @@ data class UsuarioGuardado(
     val oro: Int = 0,
     val dano: Int = 0,
     val vidaMaxima: Int = 0,
-    val rondaMaxima: Int = 1
+    val rondaMaxima: Int = 1,
+    val pociones: Int = 0,
+    val tripleTDesbloqueado: Boolean = false
 )
 
 // Convierte los datos guardados en un personaje jugable
 fun UsuarioGuardado.toJugador(): jugadoresClass {
-    val personaje = Caballero(nombre = nombre)
+    val personaje: jugadoresClass = when (rol) {
+        "Triple T" -> TripleT(nombre = nombre)
+        else -> Caballero(nombre = nombre)
+    }
     personaje.nivel = nivel.coerceAtLeast(1)
-    personaje.oro = oro
+    personaje.oro = oro.coerceAtLeast(0)
     personaje.dano = if (dano > 0) dano else personaje.dano
     personaje.vidaMaxima = if (vidaMaxima > 0) vidaMaxima else personaje.vidaMaxima
     personaje.vida = personaje.vidaMaxima
     personaje.rondaMaxima = rondaMaxima.coerceAtLeast(1)
+    personaje.pociones = pociones.coerceAtLeast(0)
     return personaje
 }
 
@@ -35,7 +42,8 @@ class GestorUsuarios {
     private val archivoJson = File(carpetaDatos, "usuarios.json")
     private val archivoCsv = File(carpetaDatos, "usuarios.csv")
     private val gson = GsonBuilder().setPrettyPrinting().create()
-//miro si la carpeta datos existe si no existe la creo
+
+    // miro si la carpeta datos existe si no existe la creo
     init {
         if (!carpetaDatos.exists()) {
             carpetaDatos.mkdirs()
@@ -52,7 +60,8 @@ class GestorUsuarios {
         if (lista.any { it.nombre.equals(limpio, ignoreCase = true) }) {
             return false to "Ese nombre de usuario ya existe."
         }
-//las variables que guardare en el json con un valor por defecto
+
+        // las variables que guardare en el json con un valor por defecto
         val nuevo = UsuarioGuardado(
             nombre = limpio,
             password = password,
@@ -61,7 +70,9 @@ class GestorUsuarios {
             oro = 0,
             dano = 0,
             vidaMaxima = 0,
-            rondaMaxima = 1
+            rondaMaxima = 1,
+            pociones = 0,
+            tripleTDesbloqueado = false
         )
 
         lista.add(nuevo)
@@ -79,22 +90,31 @@ class GestorUsuarios {
         return if (encontrado != null) true to encontrado else false to null
     }
 
+    fun obtenerUsuario(nombre: String): UsuarioGuardado? {
+        return cargarDesdeJson().find { it.nombre.equals(nombre, ignoreCase = true) }
+    }
+
     // actualizo los datos y los guardo en csv y en json
-    fun actualizarStats(jugador: jugadoresClass) {
+    fun actualizarStats(jugador: jugadoresClass, tripleTDesbloqueado: Boolean? = null) {
         val lista = cargarDesdeJson().toMutableList()
         val index = lista.indexOfFirst { it.nombre.equals(jugador.nombre, ignoreCase = true) }
         if (index != -1) {
             val actual = lista[index]
             val mejorRonda = maxOf(actual.rondaMaxima, jugador.rondaMaxima)
             jugador.rondaMaxima = mejorRonda
+            val desbloqueadoFinal = tripleTDesbloqueado
+                ?: (actual.tripleTDesbloqueado || jugador is TripleT)
+
             lista[index] = actual.copy(
-                //datos a guardar
+                // datos a guardar
                 rol = jugador.rol,
                 nivel = jugador.nivel,
                 oro = jugador.oro,
                 dano = jugador.dano,
-                vidaMaxima = jugador.vidaMaxima ,
-                rondaMaxima = mejorRonda
+                vidaMaxima = jugador.vidaMaxima,
+                rondaMaxima = mejorRonda,
+                pociones = jugador.pociones,
+                tripleTDesbloqueado = desbloqueadoFinal
             )
             guardarTodo(lista)
         }
@@ -104,9 +124,9 @@ class GestorUsuarios {
     private fun guardarTodo(lista: List<UsuarioGuardado>) {
         archivoJson.writeText(gson.toJson(lista))
 
-        val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima")
+        val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado")
         for (u in lista) {
-            lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima}")
+            lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado}")
         }
         archivoCsv.writeText(lineasCsv.joinToString("\n"))
     }
@@ -130,7 +150,7 @@ class GestorUsuarios {
             .filter { it.isNotBlank() }
             .mapNotNull { linea ->
                 val partes = linea.split(";")
-                //dividido en partes para leer
+                // dividido en partes para leer
                 if (partes.size >= 7) {
                     UsuarioGuardado(
                         nombre = partes[0],
@@ -140,7 +160,9 @@ class GestorUsuarios {
                         oro = partes[4].toIntOrNull() ?: 0,
                         dano = partes[5].toIntOrNull() ?: 0,
                         vidaMaxima = partes[6].toIntOrNull() ?: 0,
-                        rondaMaxima = partes.getOrNull(7)?.toIntOrNull()?.coerceAtLeast(1) ?: 1
+                        rondaMaxima = partes.getOrNull(7)?.toIntOrNull()?.coerceAtLeast(1) ?: 1,
+                        pociones = partes.getOrNull(8)?.toIntOrNull()?.coerceAtLeast(0) ?: 0,
+                        tripleTDesbloqueado = partes.getOrNull(9)?.toBooleanStrictOrNull() ?: (partes[2] == "Triple T")
                     )
                 } else null
             }

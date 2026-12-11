@@ -2,31 +2,90 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.RadioButton?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
-    fx:controller="controllers.tiendaController"
-    prefWidth="1920"
-    prefHeight="1080"
-    spacing="5.0"
-    alignment="CENTER"
-    stylesheets="@CSS/tienda.css"
-    style="-fx-background-color: #4169E1;">
+      fx:controller="controllers.tiendaController"
+      prefWidth="1920"
+      prefHeight="1080"
+      spacing="24.0"
+      stylesheets="@/CSS/tienda.css"
+      styleClass="root-pane">
 
-    <Label text="Tienda" styleClass="title-label"/>
+    <padding>
+        <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="6.0">
+        <Label text="Tienda" styleClass="title-label"/>
+        <Label fx:id="lblOro" text="Oro: 0" styleClass="gold-label"/>
+        <Label fx:id="lblStats" text="" styleClass="stats-label"/>
+        <Label fx:id="lblEstado" text="" styleClass="status-label"/>
+    </VBox>
+
+    <HBox spacing="28.0" alignment="CENTER" VBox.vgrow="ALWAYS" styleClass="main-container">
+
+        <VBox spacing="16.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="520" styleClass="shop-section">
+            <Label text="Mejoras" styleClass="section-title"/>
+
+            <VBox spacing="8.0" alignment="CENTER" styleClass="item-card">
+                <Label text="Mejorar Daño" styleClass="item-title"/>
+                <Label text="Aumenta el ataque del personaje" styleClass="item-desc"/>
+                <Button text="Comprar (50 Oro)" onAction="#comprarMejoraDano" styleClass="buy-button"/>
+            </VBox>
+
+            <VBox spacing="8.0" alignment="CENTER" styleClass="item-card">
+                <Label text="Mejorar Vida" styleClass="item-title"/>
+                <Label text="Aumenta la vida máxima" styleClass="item-desc"/>
+                <Button text="Comprar (50 Oro)" onAction="#comprarMejoraVida" styleClass="buy-button"/>
+            </VBox>
+        </VBox>
+
+        <VBox spacing="16.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="520" styleClass="shop-section">
+            <Label text="Pociones de Vida" styleClass="section-title"/>
+
+            <VBox spacing="10.0" alignment="CENTER" styleClass="item-card">
+                <Label text="Poción Menor (+10 HP)" styleClass="item-title"/>
+                <Label text="Cura 10 puntos de vida" styleClass="item-desc"/>
+                <Label fx:id="lblPociones" text="Pociones: 0" styleClass="item-desc"/>
+                <Button text="Comprar Poción (25 Oro)" onAction="#comprarPocion" styleClass="buy-button"/>
+            </VBox>
+        </VBox>
+
+        <VBox spacing="16.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="520" styleClass="shop-section">
+            <Label text="Otros Personajes" styleClass="section-title"/>
+
+            <VBox spacing="10.0" alignment="CENTER" styleClass="item-card">
+                <ImageView fitWidth="120" fitHeight="120" preserveRatio="true">
+                    <image>
+                        <Image url="@/assets/Caracters/Caballeroatras.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Caballero" styleClass="item-title"/>
+                <Label text="Personaje base equilibrado" styleClass="item-desc"/>
+                <Button text="Seleccionar" onAction="#seleccionarPersonajeBase" styleClass="buy-button"/>
+            </VBox>
+
+            <VBox spacing="10.0" alignment="CENTER" styleClass="item-card">
+                <ImageView fitWidth="120" fitHeight="120" preserveRatio="true">
+                    <image>
+                        <Image url="@/assets/Caracters/principediablo.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Triple T" styleClass="item-title"/>
+                <Label text="Desbloquea un nuevo personaje jugable" styleClass="item-desc"/>
+                <Button fx:id="btnTripleT" text="Comprar (150 Oro)" onAction="#comprarPersonajeExtra" styleClass="buy-button"/>
+            </VBox>
+        </VBox>
+
+    </HBox>
+
+    <HBox alignment="CENTER">
+        <Button text="Salir al menú principal" onAction="#volverAlMenu" styleClass="exit-button"/>
+    </HBox>
 
 </VBox>

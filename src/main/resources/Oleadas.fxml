@@ -11,7 +11,7 @@
            fx:controller="controllers.OleadasController"
            prefWidth="1920"
            prefHeight="1080"
-           stylesheets="@CSS/Oleadas.css"
+           stylesheets="@/CSS/Oleadas.css"
            styleClass="root-pane">
 
     <VBox spacing="24"
@@ -23,7 +23,7 @@
 
         <HBox spacing="20" alignment="CENTER" styleClass="cards-row">
             <Label fx:id="lblOleada" text="Oleada 1" styleClass="field-label"/>
-            <Label fx:id="lblStatsJugador" text="Nv. 1  Oro: 0 ronda maxima: 1" styleClass="field-label"/>
+            <Label fx:id="lblStatsJugador" text="Nv. 1 | Daño: 7 | Oro: 0 | Pociones: 0 | Ronda máx: 1" styleClass="field-label"/>
         </HBox>
 
         <HBox spacing="48" alignment="CENTER" styleClass="cards-row">
@@ -50,8 +50,8 @@
 
             <HBox spacing="20" alignment="CENTER">
                 <Button fx:id="btnAtacar" text="Atacar" onAction="#onAtacar" styleClass="btn-primary"/>
-                <Button fx:id="btnAtacarEspecial" text="Atacaque especial" onAction="#onAtacarespecial" styleClass="btn-primary"/>
-
+                <Button fx:id="btnAtacarEspecial" text="Ataque especial" onAction="#onAtacarespecial" styleClass="btn-primary"/>
+                <Button fx:id="btnPocion" text="Usar Poción (0)" onAction="#onUsarPocion" styleClass="btn-primary"/>
                 <Button fx:id="btnSalir" text="Salir" onAction="#onSalir" styleClass="btn-secondary"/>
             </HBox>
         </VBox>

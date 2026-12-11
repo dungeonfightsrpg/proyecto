@@ -7,17 +7,21 @@
     "oro": 0,
     "dano": 0,
     "vidaMaxima": 0,
-    "rondaMaxima": 0
+    "rondaMaxima": 0,
+    "pociones": 0,
+    "tripleTDesbloqueado": false
   },
   {
     "nombre": "Igor",
     "password": "Igor",
-    "rol": "Caballero",
-    "nivel": 77,
-    "oro": 1017,
-    "dano": 83,
-    "vidaMaxima": 98,
-    "rondaMaxima": 40
+    "rol": "Triple T",
+    "nivel": 97,
+    "oro": 287,
+    "dano": 119,
+    "vidaMaxima": 140,
+    "rondaMaxima": 40,
+    "pociones": 14,
+    "tripleTDesbloqueado": true
   },
   {
     "nombre": "Jordi",
@@ -27,7 +31,9 @@
     "oro": 2090,
     "dano": 207,
     "vidaMaxima": 220,
-    "rondaMaxima": 55
+    "rondaMaxima": 55,
+    "pociones": 0,
+    "tripleTDesbloqueado": false
   },
   {
     "nombre": "joel",
@@ -37,6 +43,8 @@
     "oro": 0,
     "dano": 7,
     "vidaMaxima": 20,
-    "rondaMaxima": 1
+    "rondaMaxima": 1,
+    "pociones": 0,
+    "tripleTDesbloqueado": false
   }
 ]

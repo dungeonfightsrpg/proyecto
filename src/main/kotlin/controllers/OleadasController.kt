@@ -8,10 +8,14 @@ import `class`.EspejoMaldito
 import `class`.Esqueleto
 import `class`.GestorCombate
 import `class`.Minotauro
-import datos.GestorUsuarios
 import `class`.PrincipeDiablo
 import `class`.SlimeBasura
+import `class`.TripleT
 import `class`.Zombi
+import `class`.jugadoresClass
+import datos.GestorUsuarios
+import datos.SesionJuego
+import datos.toJugador
 import javafx.fxml.FXML
 import javafx.fxml.FXMLLoader
 import javafx.scene.Parent
@@ -21,7 +25,6 @@ import javafx.scene.control.Label
 import javafx.scene.image.Image
 import javafx.scene.image.ImageView
 import javafx.stage.Stage
-import `class`.jugadoresClass
 
 class OleadasController {
 
@@ -38,25 +41,35 @@ class OleadasController {
 
     @FXML private lateinit var lblMensaje: Label
     @FXML private lateinit var btnAtacar: Button
-    @FXML private lateinit var btnAtacarespecial: Button
-
+    @FXML private lateinit var btnAtacarEspecial: Button
+    @FXML private lateinit var btnPocion: Button
     @FXML private lateinit var btnSalir: Button
 
     private lateinit var jugador: jugadoresClass
     private lateinit var gestor: GestorCombate
     private val gestorUsuarios = GestorUsuarios()
 
-    // Se ejecuta solo al cargar Oleadas.fxml como pantalla inicial
     @FXML
     fun initialize() {
-        iniciarCombate(Caballero("Caballero"))
+        val activo = SesionJuego.jugadorActual
+        val personaje = if (activo != null) {
+            gestorUsuarios.obtenerUsuario(activo.nombre)?.toJugador() ?: activo
+        } else {
+            Caballero("Caballero")
+        }
+        iniciarCombate(personaje)
     }
 
-    // Sirve tanto para arrancar solo como si otro dia le pasas un personaje ya creado
     fun iniciarCombate(personajeElegido: jugadoresClass) {
-        this.jugador = personajeElegido
-        this.gestor = GestorCombate(personajeElegido)
+        val actualizado = gestorUsuarios.obtenerUsuario(personajeElegido.nombre)?.toJugador() ?: personajeElegido
+        actualizado.vida = actualizado.vidaMaxima
+        SesionJuego.jugadorActual = actualizado
+
+        this.jugador = actualizado
+        this.gestor = GestorCombate(actualizado)
+
         btnAtacar.isDisable = false
+        btnAtacarEspecial.isDisable = false
         cargarImagenJugador()
         actualizarVista()
     }
@@ -66,52 +79,90 @@ class OleadasController {
         if (!::gestor.isInitialized) return
 
         lblMensaje.text = gestor.atacar()
+        guardarProgresoCombate()
         actualizarVista()
 
         if (gestor.combateTerminado) {
             btnAtacar.isDisable = true
-            gestorUsuarios.actualizarStats(jugador)
+            btnAtacarEspecial.isDisable = true
+            if (::btnPocion.isInitialized) btnPocion.isDisable = true
         }
     }
+
     @FXML
     private fun onAtacarespecial() {
         if (!::gestor.isInitialized) return
 
         lblMensaje.text = gestor.atacarEspecial()
+        guardarProgresoCombate()
         actualizarVista()
 
         if (gestor.combateTerminado) {
-            btnAtacarespecial.isDisable = true
-            gestorUsuarios.actualizarStats(jugador)
+            btnAtacar.isDisable = true
+            btnAtacarEspecial.isDisable = true
+            if (::btnPocion.isInitialized) btnPocion.isDisable = true
         }
     }
 
     @FXML
+    private fun onUsarPocion() {
+        if (!::gestor.isInitialized) return
+
+        lblMensaje.text = gestor.usarPocion()
+        guardarProgresoCombate()
+        actualizarVista()
+    }
+
+    @FXML
     private fun onSalir() {
-        if (::gestor.isInitialized) {
-            gestor.salirPartida()
+        try {
+            if (::gestor.isInitialized) {
+                gestor.salirPartida()
+                guardarProgresoCombate()
+            }
+
+            val url = javaClass.getResource("/principal.fxml")
+            if (url == null) {
+                println("ERROR: No se ha encontrado /principal.fxml")
+                return
+            }
+
+            val loader = FXMLLoader(url)
+            val root = loader.load<Parent>()
+
+            val controller = loader.getController<PrincipalController>()
+            if (::jugador.isInitialized) {
+                controller.jugador = jugador
+            }
+
+            val stage = btnSalir.scene.window as Stage
+            stage.scene = Scene(root, 1920.0, 1080.0)
+            root.requestLayout()
+            stage.show()
+        } catch (e: Exception) {
+            println("ERROR al salir de oleadas: ${e.message}")
+            e.printStackTrace()
+        }
+    }
+
+    private fun guardarProgresoCombate() {
+        if (::jugador.isInitialized) {
+            SesionJuego.jugadorActual = jugador
             gestorUsuarios.actualizarStats(jugador)
         }
-        val loader = FXMLLoader(javaClass.getResource("/principal.fxml"))
-        val root = loader.load<Parent>()
-
-        val principalController = loader.getController<PrincipalController>()
-        if (::jugador.isInitialized) {
-            principalController.jugador = jugador
-        }
-
-        val stage = btnSalir.scene.window as Stage
-        stage.scene = Scene(root, 1920.0, 1080.0)
-        root.requestLayout()
-        stage.show()
     }
 
     private fun actualizarVista() {
         lblOleada.text = "Oleada ${gestor.rondaActual}"
-        lblStatsJugador.text = "Nv. ${jugador.nivel} | Dano: ${jugador.dano} | Oro: ${jugador.oro}| Ronda maxima: ${jugador.rondaMaxima}"
+        lblStatsJugador.text = "Nv. ${jugador.nivel} | Daño: ${jugador.dano} | Oro: ${jugador.oro} | Pociones: ${jugador.pociones} | Ronda máx: ${jugador.rondaMaxima}"
 
         lblNombreJugador.text = "${jugador.nombre} (${jugador.rol})"
         lblVidaJugador.text = "Vida: ${jugador.vida}/${jugador.vidaMaxima}"
+
+        if (::btnPocion.isInitialized) {
+            btnPocion.text = "Usar Poción (${jugador.pociones})"
+            btnPocion.isDisable = gestor.combateTerminado || jugador.pociones <= 0 || jugador.vida >= jugador.vidaMaxima
+        }
 
         val enemigo = gestor.enemigoActual
         lblNombreEnemigo.text = enemigo.nombre
@@ -120,7 +171,14 @@ class OleadasController {
     }
 
     private fun cargarImagenJugador() {
-        val ruta = "/assets/Caracters/Caballeroatras.png"
+        //Si el jugador en lugar de tener el personakje por defecto tiene a triple t se pondra a este en caso contrario por defecto al caballero
+        val esTripleT = jugador is TripleT || jugador.rol.equals("Triple T", ignoreCase = true)
+        val ruta = if (esTripleT) {
+            "/assets/Caracters/tripleT.png"
+        } else {
+            "/assets/Caracters/Caballeroatras.png"
+        }
+
         val url = javaClass.getResource(ruta)
         if (url == null) {
             println("error en la ruta $ruta")
@@ -137,13 +195,13 @@ class OleadasController {
             is DuendeTonto -> "/assets/Caracters/duende_tonto.png"
             is PrincipeDiablo -> "/assets/Caracters/principediablo.png"
             is Minotauro -> "/assets/Caracters/minotauro.png"
-            is EspejoMaldito -> "/assets/Caracters/spejo_maldito.png"
+            is EspejoMaldito -> "/assets/Caracters/espeja_maldito.png"
             is SlimeBasura -> "/assets/Caracters/slimebasura.png"
             else -> "/assets/Caracters/esqueleto.png"
         }
         val url = javaClass.getResource(ruta)
         if (url == null) {
-            println("no hay ruta$ruta")
+            println("no hay ruta $ruta")
             return
         }
         imgEnemigo.image = Image(url.toExternalForm())

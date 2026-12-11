@@ -1,8 +1,7 @@
 .root-pane {
-    -fx-background-color: linear-gradient(to bottom right, #4169E1, #4169E1);
+    -fx-background-color: linear-gradient(to bottom right, #4169E1, #274690);
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
     -fx-font-size: 14px;
-
 }
 
 .main-container {
@@ -10,9 +9,81 @@
 }
 
 .title-label {
-
-    -fx-color: #000000;
     -fx-text-fill: #f8fafc;
     -fx-font-size: 51px;
     -fx-font-weight: bold;
+}
+
+.gold-label {
+    -fx-text-fill: #fde047;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.stats-label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 16px;
+}
+
+.status-label {
+    -fx-text-fill: #fca5a5;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.shop-section {
+    -fx-background-color: rgba(15, 23, 42, 0.35);
+    -fx-background-radius: 16px;
+    -fx-padding: 20px;
+}
+
+.section-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.item-card {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-background-radius: 12px;
+    -fx-padding: 16px;
+    -fx-pref-width: 360px;
+}
+
+.item-title {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.item-desc {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 14px;
+}
+
+.buy-button {
+    -fx-background-color: #f59e0b;
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.buy-button:hover {
+    -fx-background-color: #fbbf24;
+}
+
+.exit-button {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 28px;
+    -fx-cursor: hand;
+}
+
+.exit-button:hover {
+    -fx-background-color: #ef4444;
 }

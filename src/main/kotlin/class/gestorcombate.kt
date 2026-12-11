@@ -16,9 +16,11 @@ class GestorCombate(
 
     var combateTerminado: Boolean = false
         private set
+
     init {
         jugador.registrarRonda(rondaActual)
     }
+
     // Dado de ataque: 1 = Critico (x1.2), 2 = Normal, 3 = Fallo
     private fun tirarDadoAtaque(danoBase: Int): Pair<Int, String> {
         return when ((1..3).random()) {
@@ -39,7 +41,7 @@ class GestorCombate(
         val random = (1..3).random()
 
         when (random) {
-            //Elige un numero random de la variable random y escoge si aciertas y con cuanta fuerza le das o si fallas
+            // Elige un numero random de la variable random y escoge si aciertas y con cuanta fuerza le das o si fallas
             1 -> {
                 val danoCritico = (jugador.dano * 1.3).toInt().coerceAtLeast(1)
                 enemigoActual.recibirDano(danoCritico)
@@ -58,48 +60,40 @@ class GestorCombate(
         log.append(resolverEstadoTrasAtaque())
         return log.toString()
     }
+
     fun atacarEspecial(): String {
         if (combateTerminado) return "La partida ya acabo en la ronda $rondaActual."
 
         val log = StringBuilder()
-        //el valor sera 1 entre 4 para elegir si se acierta o no
         val random = (1..5).random()
 
         when (random) {
-            //Elige un numero random de la variable random y escoge si aciertas y con cuanta fuerza le das o si fallas
-            1 -> {
-                //el ataque especial es un x3 de el daño del personaje
+            1, 5 -> {
                 val danoCritico = (jugador.dano * 3).toInt().coerceAtLeast(1)
                 enemigoActual.recibirDano(danoCritico)
-                log.append("${jugador.nombre} El ataque esoecial a acertado!!! pega $danoCritico de dano. ")
+                log.append("${jugador.nombre} El ataque especial a acertado!!! pega $danoCritico de dano. ")
             }
-            2 -> {
-
+            else -> {
                 log.append("${jugador.nombre}  Has fallado el ataque")
-            }
-            3-> {
-                log.append("${jugador.nombre}  Has fallado el ataque")
-            }
-            4->{
-                log.append("${jugador.nombre}  Has fallado el ataque")
-
-            }
-            5->{
-
-                val danoCritico = (jugador.dano * 3).toInt().coerceAtLeast(1)
-                enemigoActual.recibirDano(danoCritico)
-                log.append("${jugador.nombre} El ataque esoecial a acertado!!! pega $danoCritico de dano. ")
-            }
-
-
-            else ->{
-                log.append("${jugador.nombre}  Has fallado el ataque")
-
             }
         }
 
         log.append(resolverEstadoTrasAtaque())
         return log.toString()
+    }
+
+    // Usa una pocion del inventario cura 10 de vidallamo  a funcion usarPocion
+    fun usarPocion(): String {
+        if (combateTerminado) return "La partida ya acabo en la ronda $rondaActual."
+        //si no tienes pociones te manda mensaje diciendo que no tienes
+        if (jugador.pociones <= 0) return "No te quedan pociones."
+        //no te puedes curar con vida al maximo y lo mando mensaje
+        if (jugador.vida >= jugador.vidaMaxima) return "Ya tienes la vida al maximo."
+
+        val vidaAntes = jugador.vida
+        jugador.usarPocion()
+        val curado = jugador.vida - vidaAntes
+        return "${jugador.nombre} usa una pocion y recupera $curado HP (Vida: ${jugador.vida}/${jugador.vidaMaxima}). Te quedan ${jugador.pociones} pociones."
     }
 
     // Mira si cae el enemigo o si te pega el de vuelta
@@ -110,21 +104,17 @@ class GestorCombate(
         if (!enemigoActual.estaVivo) {
             jugador.ganarOro(enemigoActual.recompensaOro)
             when ((1..3).random()) {
-                1 ->jugador.subirNivel()
-                2 -> {  log.append(
-                    "No has subido de nivel esta vez"
-                )}
-                3 -> {  jugador.subirNivel()
-                }
+                1, 3 -> jugador.subirNivel()
+                2 -> log.append("No has subido de nivel esta vez ")
             }
 
             log.append(
                 "Enemigo derrotado +${enemigoActual.recompensaOro} de oro y eres nivel ${jugador.nivel}  "
             )
-//sumo unoi a la ronda si se pasa
+            // sumo uno a la ronda si se pasa
             rondaActual += 1
             jugador.registrarRonda(rondaActual)
-            //creo al enemigo aleatorio
+            // creo al enemigo aleatorio
             enemigoActual = crearEnemigoAleatorio(rondaActual)
 
             log.append("Ronda $rondaActual: sale un ${enemigoActual.nombre} (Vida: ${enemigoActual.vida}) a dicho: ${enemigoActual.frase}.")

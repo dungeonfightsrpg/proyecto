@@ -1,33 +1,287 @@
 package controllers
 
+import `class`.Caballero
+import `class`.TripleT
 import `class`.jugadoresClass
+import datos.GestorUsuarios
+import datos.SesionJuego
+import datos.toJugador
 import javafx.event.ActionEvent
+import javafx.fxml.FXML
 import javafx.fxml.FXMLLoader
 import javafx.scene.Node
 import javafx.scene.Parent
 import javafx.scene.Scene
+import javafx.scene.control.Button
+import javafx.scene.control.Label
 import javafx.stage.Stage
-import kotlin.jvm.javaClass
-
 
 class tiendaController {
 
     var jugador: jugadoresClass? = null
+    private val gestorUsuarios = GestorUsuarios()
 
-    private fun cambiarPantalla(event: ActionEvent, pathPantalla: String) {
+    @FXML private lateinit var lblOro: Label
+    @FXML private lateinit var lblPociones: Label
+    @FXML private lateinit var lblStats: Label
+    @FXML private lateinit var lblEstado: Label
+    @FXML private lateinit var btnTripleT: Button
+
+    private var oroLocal = 150
+    private var pocionesLocal = 0
+    private var desbloqueadoTripleT = false
+
+    @FXML
+    fun initialize() {
+        val logueado = SesionJuego.jugadorActual
+        if (logueado != null) {
+            setDatosJugador(logueado)
+        } else {
+            actualizarHUD()
+        }
+    }
+
+    fun setDatosJugador(jugadorActual: jugadoresClass?) {
+        if (jugadorActual != null) {
+            SesionJuego.jugadorActual = jugadorActual
+        }
+        val activo = jugadorActual ?: SesionJuego.jugadorActual
+        this.jugador = activo
+
+        if (activo != null) {
+            val guardado = gestorUsuarios.obtenerUsuario(activo.nombre)
+            if (guardado != null) {
+                val reconstruido = guardado.toJugador()
+                this.jugador = reconstruido
+                SesionJuego.jugadorActual = reconstruido
+                desbloqueadoTripleT = guardado.tripleTDesbloqueado || (reconstruido is TripleT)
+            } else {
+                desbloqueadoTripleT = activo is TripleT
+            }
+        }
+        actualizarHUD()
+    }
+
+    private fun guardarPartidaActual() {
+        jugador?.let { j ->
+            SesionJuego.jugadorActual = j
+            gestorUsuarios.actualizarStats(j, desbloqueadoTripleT)
+        }
+    }
+
+    @FXML
+    fun comprarMejoraDano() {
+        //coste a descontar al oro
+        val coste = 50
+        if (!descontarOro(coste)) {
+            mostrarEstado("¡No tienes suficiente oro! Necesitas $coste de oro para mejorar el daño.")
+            return
+        }
+
+        jugador?.let { j ->
+            j.dano += 1
+            guardarPartidaActual()
+            mostrarEstado("¡Daño aumentado a ${j.dano}! (-$coste oro)")
+        } ?: mostrarEstado("¡Daño mejorado en modo prueba! (-$coste oro)")
+
+        actualizarHUD()
+    }
+
+    @FXML
+    fun comprarMejoraVida() {
+        //coste a descontar al oro
+        val coste = 50
+        //en caso de no llegar al oro suficiente 50) te manda mensaje de error
+        if (!descontarOro(coste)) {
+            mostrarEstado("No tienes suficiente oro! Necesitas $coste de oro para mejorar la vida.")
+            return
+        }
+
+        jugador?.let { j ->
+            j.vidaMaxima += 1
+            j.vida += 1
+            guardarPartidaActual()
+            mostrarEstado("Vida maxima aumentada a ${j.vidaMaxima} (-$coste oro)")
+        } ?: mostrarEstado("Vida mejorada (-$coste oro)")
+
+        actualizarHUD()
+    }
+
+    @FXML
+    fun comprarPocion() {
+        //coste de la pocion
+        val coste = 25
+        if (!descontarOro(coste)) {
+            mostrarEstado("No ttienes oro necesitas $coste de oro para comprar una pocion.")
+            return
+        }
+
+        jugador?.let { j ->
+            j.pociones += 1
+            guardarPartidaActual()
+            mostrarEstado("Pocion comprada cura de 10 de HP. Tienes ${j.pociones}.")
+        } ?: run {
+            pocionesLocal += 1
+            mostrarEstado("Poción comprada cura 10 de hp Tienes $pocionesLocal.")
+        }
+
+        actualizarHUD()
+    }
+
+    @FXML
+    fun seleccionarPersonajeBase(event: ActionEvent) {
+        val actual = jugador
+        if (actual == null) {
+            mostrarEstado("Caballero seleccionado (sin jugador cargado).")
+            return
+        }
+        if (actual is Caballero) {
+            mostrarEstado("Ya llevas equipado al Caballero.")
+            return
+        }
+
+        val nuevo = Caballero(actual.nombre).apply {
+            copiarProgresoDesde(actual)
+        }
+        jugador = nuevo
+        SesionJuego.jugadorActual = nuevo
+        guardarPartidaActual()
+        mostrarEstado("Personaje cambiado a Caballero.")
+        actualizarHUD()
+    }
+
+    @FXML
+    fun comprarPersonajeExtra(event: ActionEvent) {
+        val coste = 150
+        val actual = jugador
+
+        if (actual == null) {
+            if (!desbloqueadoTripleT) {
+                if (oroLocal < coste) {
+                    mostrarEstado(" Necesitas $coste de oro para desbloquear a Triple T.")
+                    return
+                }
+                oroLocal -= coste
+                desbloqueadoTripleT = true
+            }
+            mostrarEstado("Triple T equipado")
+            actualizarHUD()
+            return
+        }
+
+        if (!desbloqueadoTripleT) {
+            if (!actual.gastarOro(coste)) {
+                mostrarEstado(" Necesitas $coste de oro para desbloquear a Triple T.")
+                return
+            }
+            desbloqueadoTripleT = true
+            guardarPartidaActual()
+        }
+
+        if (actual is TripleT) {
+            mostrarEstado("Ya llevas equipado a Triple T.")
+            actualizarHUD()
+            return
+        }
+
+        val nuevo = TripleT(actual.nombre).apply {
+            copiarProgresoDesde(actual)
+        }
+        jugador = nuevo
+        SesionJuego.jugadorActual = nuevo
+        guardarPartidaActual()
+        mostrarEstado("Triple T equipado ")
+        actualizarHUD()
+    }
+
+    @FXML
+    fun volverAlMenu(event: ActionEvent) {
+        guardarPartidaActual()
         try {
-            val loader = FXMLLoader(javaClass.getResource(pathPantalla))
+            val url = javaClass.getResource("/principal.fxml")
+            if (url == null) {
+                println("ERROR: No se ha encontrado /principal.fxml")
+                return
+            }
+
+            val loader = FXMLLoader(url)
             val root = loader.load<Parent>()
 
-            val stage = (event.source as Node).scene.window as Stage
+            val controller = loader.getController<PrincipalController>()
+            controller.jugador = jugador
 
-            val scene = Scene(root, 1920.0, 1080.0)
-            stage.scene = scene
+            val stage = (event.source as Node).scene.window as Stage
+            stage.scene = Scene(root, 1920.0, 1080.0)
             root.requestLayout()
             stage.show()
         } catch (e: Exception) {
-            println("ERROR: No se ha podido cargar la pantalla $pathPantalla: ${e.message}")
+            println("ERROR al volver al menú: ${e.message}")
             e.printStackTrace()
         }
+    }
+
+    private fun descontarOro(coste: Int): Boolean {
+        val j = jugador
+        return if (j != null) {
+            j.gastarOro(coste)
+        } else {
+            if (oroLocal >= coste) {
+                oroLocal -= coste
+                true
+            } else {
+                false
+            }
+        }
+    }
+
+    private fun jugadoresClass.copiarProgresoDesde(origen: jugadoresClass) {
+        oro = origen.oro
+        nivel = origen.nivel
+        rondaMaxima = origen.rondaMaxima
+        pociones = origen.pociones
+
+        val vidaBaseAnterior = if (origen is TripleT) 22 else 20
+        val danoBaseAnterior = if (origen is TripleT) 11 else 7
+
+        val bonusVida = (origen.vidaMaxima - vidaBaseAnterior).coerceAtLeast(0)
+        val bonusDano = (origen.dano - danoBaseAnterior).coerceAtLeast(0)
+
+        vidaMaxima += bonusVida
+        vida = vidaMaxima
+        dano += bonusDano
+    }
+
+
+    //funcion que se encarga de actualizar los valores de la tienda como el oro o la cantidad de pociones
+
+    private fun actualizarHUD() {
+        val j = jugador
+        val oroActual = j?.oro ?: oroLocal
+        val pocionesActuales = j?.pociones ?: pocionesLocal
+
+        if (::lblOro.isInitialized) {
+            lblOro.text = "Oro: $oroActual"
+        }
+        if (::lblPociones.isInitialized) {
+            lblPociones.text = "Pociones cura 10 HP: $pocionesActuales"
+        }
+        if (::lblStats.isInitialized && j != null) {
+            lblStats.text = "${j.rol} | Vida: ${j.vida}/${j.vidaMaxima} | Daño: ${j.dano}"
+        }
+        if (::btnTripleT.isInitialized) {
+            btnTripleT.text = when {
+                j is TripleT -> "Equipado"
+                desbloqueadoTripleT -> "Equipar (Desbloqueado)"
+                //si no tienes desbloqueado te indica el precio
+                else -> "Comprar (150 Oro)"
+            }
+        }
+    }
+
+    private fun mostrarEstado(mensaje: String) {
+        if (::lblEstado.isInitialized) {
+            lblEstado.text = mensaje
+        }
+        println(mensaje)
     }
 }

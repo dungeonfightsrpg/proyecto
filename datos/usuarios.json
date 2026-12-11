@@ -13,11 +13,11 @@
     "nombre": "Igor",
     "password": "Igor",
     "rol": "Caballero",
-    "nivel": 48,
-    "oro": 590,
-    "dano": 54,
-    "vidaMaxima": 69,
-    "rondaMaxima": 17
+    "nivel": 77,
+    "oro": 1017,
+    "dano": 83,
+    "vidaMaxima": 98,
+    "rondaMaxima": 40
   },
   {
     "nombre": "Jordi",

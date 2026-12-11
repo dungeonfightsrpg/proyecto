@@ -126,7 +126,8 @@ class GestorCombate(
             jugador.registrarRonda(rondaActual)
             //creo al enemigo aleatorio
             enemigoActual = crearEnemigoAleatorio(rondaActual)
-            log.append("Ronda $rondaActual: sale un ${enemigoActual.nombre} (Vida: ${enemigoActual.vida}).")
+
+            log.append("Ronda $rondaActual: sale un ${enemigoActual.nombre} (Vida: ${enemigoActual.vida}) a dicho: ${enemigoActual.frase}.")
             return log.toString()
         }
 

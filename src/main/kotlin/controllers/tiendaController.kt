@@ -1,6 +1,7 @@
 package controllers
 
 import `class`.Caballero
+import `class`.RanaDios
 import `class`.TripleT
 import `class`.jugadoresClass
 import datos.GestorUsuarios
@@ -26,10 +27,12 @@ class tiendaController {
     @FXML private lateinit var lblStats: Label
     @FXML private lateinit var lblEstado: Label
     @FXML private lateinit var btnTripleT: Button
+    @FXML private lateinit var btnRanaDios: Button
 
     private var oroLocal = 150
     private var pocionesLocal = 0
     private var desbloqueadoTripleT = false
+    private var desbloqueadoRana = false
 
     @FXML
     fun initialize() {
@@ -55,8 +58,10 @@ class tiendaController {
                 this.jugador = reconstruido
                 SesionJuego.jugadorActual = reconstruido
                 desbloqueadoTripleT = guardado.tripleTDesbloqueado || (reconstruido is TripleT)
+                desbloqueadoRana = guardado.RanaDiosDesbloqueado || (reconstruido is RanaDios)
             } else {
                 desbloqueadoTripleT = activo is TripleT
+                desbloqueadoRana = activo is RanaDios
             }
         }
         actualizarHUD()
@@ -65,7 +70,7 @@ class tiendaController {
     private fun guardarPartidaActual() {
         jugador?.let { j ->
             SesionJuego.jugadorActual = j
-            gestorUsuarios.actualizarStats(j, desbloqueadoTripleT)
+            gestorUsuarios.actualizarStats(j, desbloqueadoTripleT, desbloqueadoRana)
         }
     }
 
@@ -195,6 +200,50 @@ class tiendaController {
     }
 
     @FXML
+    fun comprarRanaDios(event: ActionEvent) {
+        val coste = 500
+        val actual = jugador
+
+        if (actual == null) {
+            if (!desbloqueadoRana) {
+                if (oroLocal < coste) {
+                    mostrarEstado("Necesitas $coste de oro para desbloquear a Rana Dios.")
+                    return
+                }
+                oroLocal -= coste
+                desbloqueadoRana = true
+            }
+            mostrarEstado("Rana Dios equipado")
+            actualizarHUD()
+            return
+        }
+
+        if (!desbloqueadoRana) {
+            if (!actual.gastarOro(coste)) {
+                mostrarEstado("Necesitas $coste de oro para desbloquear a Rana Dios.")
+                return
+            }
+            desbloqueadoRana = true
+            guardarPartidaActual()
+        }
+
+        if (actual is RanaDios) {
+            mostrarEstado("Ya llevas equipado a Rana Dios.")
+            actualizarHUD()
+            return
+        }
+
+        val nuevo = RanaDios(actual.nombre).apply {
+            copiarProgresoDesde(actual)
+        }
+        jugador = nuevo
+        SesionJuego.jugadorActual = nuevo
+        guardarPartidaActual()
+        mostrarEstado("Rana Dios equipado")
+        actualizarHUD()
+    }
+
+    @FXML
     fun volverAlMenu(event: ActionEvent) {
         guardarPartidaActual()
         try {
@@ -240,20 +289,21 @@ class tiendaController {
         rondaMaxima = origen.rondaMaxima
         pociones = origen.pociones
 
-        val vidaBaseAnterior = if (origen is TripleT) 22 else 20
-        val danoBaseAnterior = if (origen is TripleT) 11 else 7
+        val baseTemp = when (origen) {
+            is TripleT -> TripleT(origen.nombre)
+            is RanaDios -> RanaDios(origen.nombre)
+            else -> Caballero(origen.nombre)
+        }
 
-        val bonusVida = (origen.vidaMaxima - vidaBaseAnterior).coerceAtLeast(0)
-        val bonusDano = (origen.dano - danoBaseAnterior).coerceAtLeast(0)
+        val bonusVida = (origen.vidaMaxima - baseTemp.vidaMaxima).coerceAtLeast(0)
+        val bonusDano = (origen.dano - baseTemp.dano).coerceAtLeast(0)
 
         vidaMaxima += bonusVida
         vida = vidaMaxima
         dano += bonusDano
     }
 
-
     //funcion que se encarga de actualizar los valores de la tienda como el oro o la cantidad de pociones
-
     private fun actualizarHUD() {
         val j = jugador
         val oroActual = j?.oro ?: oroLocal
@@ -274,6 +324,15 @@ class tiendaController {
                 desbloqueadoTripleT -> "Equipar (Desbloqueado)"
                 //si no tienes desbloqueado te indica el precio
                 else -> "Comprar (150 Oro)"
+            }
+        }
+
+        if (::btnRanaDios.isInitialized) {
+            btnRanaDios.text = when {
+                j is RanaDios -> "Equipado"
+                desbloqueadoRana -> "Equipar (Desbloqueado)"
+                //si no tienes desbloqueado te indica el precio
+                else -> "Comprar (500 Oro)"
             }
         }
     }

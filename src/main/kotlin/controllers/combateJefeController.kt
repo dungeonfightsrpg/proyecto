@@ -6,6 +6,7 @@ import `class`.GestorCombateJefe
 import `class`.Minotauro
 import `class`.PrincipeDiablo
 import `class`.TripleT
+import `class`.RanaDios
 import `class`.Zombi
 import `class`.jugadoresClass
 import datos.GestorUsuarios
@@ -47,12 +48,16 @@ class CombateJefeController {
     private val gestorUsuarios = GestorUsuarios()
     private var nivelJefeActual: Int = 5
 
+
     @FXML
     fun initialize() {
-       //en caso de que algo sale mal llamara al jefe de nivel 5
-        if (!::gestor.isInitialized) {
-            configurarJefe(5)
+        val titulo = if (::lblTituloJefe.isInitialized) lblTituloJefe.text else ""
+        val nivelDetectado = when {
+            titulo.contains("20") -> 20
+            titulo.contains("10") -> 10
+            else -> 5
         }
+        configurarJefe(nivelDetectado)
     }
 
     fun configurarJefe(nivelJefe: Int) {
@@ -70,17 +75,17 @@ class CombateJefeController {
 //le asigno las estats a los jefes
         val (enemigoJefe, rutaSpriteJefe, nivelesRecompensa) = when (nivelJefe) {
             5 -> Triple(
-                crearEnemigoJefe("Rey del bosque", vida = 50, dano = 12, oro = 50),
+                crearEnemigoJefe("Rey del bosque", vida = 60, dano = (10..12).random(), oro = 50),
                 "/assets/Caracters/ReyDelBosque.png",
                 2
             )
             10 -> Triple(
-                crearEnemigoJefe("Rey del castillo", vida = 70, dano = 15, oro = 100),
+                crearEnemigoJefe("Rey del castillo", vida = 100, (12..18).random(), oro = 100),
                 "/assets/Caracters/ReyDelCastillo.png",
                 3
             )
             else -> Triple(
-                crearEnemigoJefe("Rey del volcan", vida = 125, dano = 20, oro = 200),
+                crearEnemigoJefe("Rey del volcan", vida = 150, dano = (25..35).random(), oro = 175),
                 "/assets/Caracters/ReyDelVolcan.png",
                 5
             )
@@ -198,9 +203,13 @@ class CombateJefeController {
 
     private fun cargarImagenJugador() {
         val esTripleT = jugador is TripleT || jugador.rol.equals("Triple T", ignoreCase = true)
+        val esRanaDios = jugador is RanaDios || jugador.rol.equals("Rana dios", ignoreCase = true)
         val ruta = if (esTripleT) {
             "/assets/Caracters/tripleT.png"
-        } else {
+        } else if (esRanaDios){
+            "/assets/Caracters/RanaDios.png"
+        }
+        else {
             "/assets/Caracters/Caballeroatras.png"
         }
 

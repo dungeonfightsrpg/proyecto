@@ -38,12 +38,12 @@ class GestorCombate(
         if (combateTerminado) return "La partida ya acabo en la ronda $rondaActual."
 
         val log = StringBuilder()
-        val random = (1..3).random()
+        val random = (1..4).random()
 
         when (random) {
             // Elige un numero random de la variable random y escoge si aciertas y con cuanta fuerza le das o si fallas
             1 -> {
-                val danoCritico = (jugador.dano * 1.5).toInt().coerceAtLeast(1)
+                val danoCritico = (jugador.dano * 1.4).toInt().coerceAtLeast(1)
                 enemigoActual.recibirDano(danoCritico)
                 log.append("${jugador.nombre} Has echo un ataque critico pega $danoCritico de dano. ")
             }
@@ -52,7 +52,12 @@ class GestorCombate(
                 enemigoActual.recibirDano(danoNormal)
                 log.append("${jugador.nombre} Ataque normal $danoNormal de dano ")
             }
-            else -> {
+            3 -> {
+                val danoDebil = (jugador.dano * 0.7).toInt().coerceAtLeast(1)
+                enemigoActual.recibirDano(danoDebil)
+                log.append("${jugador.nombre} Ataque debil $danoDebil de dano ")
+            }
+            4 -> {
                 log.append("${jugador.nombre}  Has fallado el ataque")
             }
         }
@@ -103,9 +108,20 @@ class GestorCombate(
         // Si muere el enemigo: oro, +1 nivel (+1 vida, +1 vidaMax, +1 dano) y siguiente ronda
         if (!enemigoActual.estaVivo) {
             jugador.ganarOro(enemigoActual.recompensaOro)
-            when ((1..3).random()) {
-                1, 3 -> jugador.subirNivel()
-                2 -> log.append("No has subido de nivel esta vez ")
+
+            val subeNivel = when {
+                //cuanto mas nivel seas es mas dificil subir d enivel
+                jugador.nivel >= 40 -> (1..5).random() == 1
+                jugador.nivel >= 20 -> (1..4).random() == 1
+                jugador.nivel >= 10 -> (1..3).random() == 1
+                jugador.nivel >= 5 -> (1..2).random() == 1
+                else -> (1..3).random() != 2                
+            }
+
+            if (subeNivel) {
+                jugador.subirNivel()
+            } else {
+                log.append("No has subido de nivel esta vez ")
             }
 
             log.append(
@@ -114,8 +130,12 @@ class GestorCombate(
             // sumo uno a la ronda si se pasa
             rondaActual += 1
             jugador.registrarRonda(rondaActual)
-            // creo al enemigo aleatorio
-            enemigoActual = crearEnemigoAleatorio(rondaActual)
+            // creo al enemigo segun la ronda
+            enemigoActual = if (rondaActual >= 10) {
+                crearEnemigoRondaAlta(rondaActual)
+            } else {
+                crearEnemigoAleatorio(rondaActual)
+            }
 
             log.append("Ronda $rondaActual: sale un ${enemigoActual.nombre} (Vida: ${enemigoActual.vida}) a dicho: ${enemigoActual.frase}.")
             return log.toString()

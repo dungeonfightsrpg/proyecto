@@ -5,12 +5,12 @@
 }
 
 .main-container {
-    -fx-padding: 16px;
+    -fx-padding: 8px 16px;
 }
 
 .title-label {
     -fx-text-fill: #f8fafc;
-    -fx-font-size: 51px;
+    -fx-font-size: 46px;
     -fx-font-weight: bold;
 }
 
@@ -34,12 +34,12 @@
 .shop-section {
     -fx-background-color: rgba(15, 23, 42, 0.35);
     -fx-background-radius: 16px;
-    -fx-padding: 20px;
+    -fx-padding: 16px;
 }
 
 .section-title {
     -fx-text-fill: #ffffff;
-    -fx-font-size: 26px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
@@ -50,15 +50,22 @@
     -fx-pref-width: 360px;
 }
 
+.character-card {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-background-radius: 12px;
+    -fx-padding: 8px 14px;
+    -fx-pref-width: 360px;
+}
+
 .item-title {
     -fx-text-fill: #f8fafc;
-    -fx-font-size: 18px;
+    -fx-font-size: 17px;
     -fx-font-weight: bold;
 }
 
 .item-desc {
     -fx-text-fill: #e2e8f0;
-    -fx-font-size: 14px;
+    -fx-font-size: 13px;
 }
 
 .buy-button {
@@ -66,7 +73,7 @@
     -fx-text-fill: #0f172a;
     -fx-font-weight: bold;
     -fx-background-radius: 8px;
-    -fx-padding: 8px 16px;
+    -fx-padding: 6px 14px;
     -fx-cursor: hand;
 }
 
@@ -80,7 +87,7 @@
     -fx-font-size: 16px;
     -fx-font-weight: bold;
     -fx-background-radius: 10px;
-    -fx-padding: 12px 28px;
+    -fx-padding: 10px 26px;
     -fx-cursor: hand;
 }
 

@@ -2,6 +2,8 @@ package datos
 
 import `class`.Caballero
 import `class`.TripleT
+import `class`.RanaDios
+
 import `class`.jugadoresClass
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonSyntaxException
@@ -20,13 +22,15 @@ data class UsuarioGuardado(
     val vidaMaxima: Int = 0,
     val rondaMaxima: Int = 1,
     val pociones: Int = 0,
-    val tripleTDesbloqueado: Boolean = false
+    val tripleTDesbloqueado: Boolean = false,
+    val RanaDiosDesbloqueado: Boolean = false
 )
 
 // Convierte los datos guardados en un personaje jugable
 fun UsuarioGuardado.toJugador(): jugadoresClass {
     val personaje: jugadoresClass = when (rol) {
         "Triple T" -> TripleT(nombre = nombre)
+        "Rana dios" -> RanaDios(nombre = nombre)
         else -> Caballero(nombre = nombre)
     }
     personaje.nivel = nivel.coerceAtLeast(1)
@@ -84,7 +88,8 @@ class GestorUsuarios {
                 vidaMaxima = 0,
                 rondaMaxima = 1,
                 pociones = 0,
-                tripleTDesbloqueado = false
+                tripleTDesbloqueado = false,
+                RanaDiosDesbloqueado = false
             )
 
             lista.add(nuevo)
@@ -126,7 +131,7 @@ class GestorUsuarios {
     }
 
     // actualizo los datos y los guardo en csv y en json
-    fun actualizarStats(jugador: jugadoresClass, tripleTDesbloqueado: Boolean? = null) {
+    fun actualizarStats(jugador: jugadoresClass, tripleTDesbloqueado: Boolean? = null, RanaDiosDesbloqueado: Boolean? = null) {
         try {
             val lista = cargarDesdeJson().toMutableList()
             val index = lista.indexOfFirst { it.nombre.equals(jugador.nombre, ignoreCase = true) }
@@ -136,6 +141,8 @@ class GestorUsuarios {
                 jugador.rondaMaxima = mejorRonda
                 val desbloqueadoFinal = tripleTDesbloqueado
                     ?: (actual.tripleTDesbloqueado || jugador is TripleT)
+                val desbloqueadoFinal2 = RanaDiosDesbloqueado
+                    ?: (actual.RanaDiosDesbloqueado || jugador is RanaDios)
 
                 lista[index] = actual.copy(
                     // datos a guardar
@@ -146,7 +153,8 @@ class GestorUsuarios {
                     vidaMaxima = jugador.vidaMaxima,
                     rondaMaxima = mejorRonda,
                     pociones = jugador.pociones,
-                    tripleTDesbloqueado = desbloqueadoFinal
+                    tripleTDesbloqueado = desbloqueadoFinal,
+                    RanaDiosDesbloqueado = desbloqueadoFinal2
                 )
                 guardarTodo(lista)
             }
@@ -165,9 +173,9 @@ class GestorUsuarios {
 
             archivoJson.writeText(gson.toJson(lista))
 
-            val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado")
+            val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado")
             for (u in lista) {
-                lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado}")
+                lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado}")
             }
             archivoCsv.writeText(lineasCsv.joinToString("\n"))
             ultimoError = null
@@ -227,7 +235,7 @@ class GestorUsuarios {
                     try {
                         val partes = linea.split(";")
                         // dividido en partes para leer
-                        if (partes.size >= 7) {
+                        if (partes.size >= 8) {
                             UsuarioGuardado(
                                 nombre = partes[0],
                                 password = partes[1],
@@ -238,7 +246,8 @@ class GestorUsuarios {
                                 vidaMaxima = partes[6].toIntOrNull() ?: 0,
                                 rondaMaxima = partes.getOrNull(7)?.toIntOrNull()?.coerceAtLeast(1) ?: 1,
                                 pociones = partes.getOrNull(8)?.toIntOrNull()?.coerceAtLeast(0) ?: 0,
-                                tripleTDesbloqueado = partes.getOrNull(9)?.toBooleanStrictOrNull() ?: (partes[2] == "Triple T")
+                                tripleTDesbloqueado = partes.getOrNull(9)?.toBooleanStrictOrNull() ?: (partes[2] == "Triple T"),
+                                RanaDiosDesbloqueado = partes.getOrNull(10)?.toBooleanStrictOrNull() ?: (partes[2] == "Rana dios")
                             )
                         } else {
                             println("AVISO: linea mal puesta en el csv: $linea")
@@ -275,9 +284,9 @@ class GestorUsuarios {
             val tipo = object : TypeToken<List<UsuarioGuardado>>() {}.type
             val listaUsuarios: List<UsuarioGuardado> = gson.fromJson(textoJson, tipo) ?: emptyList()
 
-            val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado")
+            val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado")
             for (u in listaUsuarios) {
-                lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado}")
+                lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado}")
             }
 
             val archivoDestino = File(rutaSalidaCsv)
@@ -287,15 +296,15 @@ class GestorUsuarios {
             println("Conversion de JSON a Csv echa en: ${archivoDestino.path}")
             true
         } catch (e: JsonSyntaxException) {
-            ultimoError = "No se puede convertir porque el json esta roto: ${e.message}"
+            ultimoError = "No se puede convertir porque el json esta mal${e.message}"
             println("Eror $ultimoError")
             false
         } catch (e: IOException) {
-            ultimoError = "Fallo al escribir el csv exportado: ${e.message}"
+            ultimoError = "Fallo al escribir el csv exportado${e.message}"
             println("ERROR CONVERSION: $ultimoError")
             false
         } catch (e: Exception) {
-            ultimoError = "Error raro convirtiendo json a csv: ${e.message}"
+            ultimoError = "Error raro convirtiendo json a csv${e.message}"
             println("Error $ultimoError")
             false
         }

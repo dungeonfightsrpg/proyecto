@@ -15,9 +15,9 @@ class GestorCombateJefe(
         if (combateTerminado) return "El combate contra ${jefe.nombre} ya ha terminado."
 
         val log = StringBuilder()
-        when ((1..3).random()) {
+        when ((1..4).random()) {
             1 -> {
-                val danoCritico = (jugador.dano * 1.3).toInt().coerceAtLeast(1)
+                val danoCritico = (jugador.dano * 1.4).toInt().coerceAtLeast(1)
                 jefe.recibirDano(danoCritico)
                 log.append("${jugador.nombre} mete un critico de $danoCritico de daño. ")
             }
@@ -26,7 +26,12 @@ class GestorCombateJefe(
                 jefe.recibirDano(danoNormal)
                 log.append("${jugador.nombre} ataca con $danoNormal de daño. ")
             }
-            else -> {
+            3 -> {
+                val danoNormal = jugador.dano.coerceAtLeast(0)
+                jefe.recibirDano(danoNormal)
+                log.append("${jugador.nombre} ataca con $danoNormal de daño. ")
+            }
+            4 -> {
                 log.append("${jugador.nombre} ha fallado el ataque. ")
             }
         }

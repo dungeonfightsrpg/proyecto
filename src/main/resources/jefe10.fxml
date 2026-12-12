@@ -41,7 +41,7 @@
                 <Button fx:id="btnAtacar" text="Atacar" onAction="#onAtacar" styleClass="btn-primary"/>
                 <Button fx:id="btnAtacarEspecial" text="Ataque especial" onAction="#onAtacarespecial" styleClass="btn-primary"/>
                 <Button fx:id="btnPocion" text="Usar Pocion(0)" onAction="#onUsarPocion" styleClass="btn-primary"/>
-                <Button fx:id="btnSalir" text="Volver al mapa" onAction="#onSalir" styleClass="btn-secondary"/>
+                <Button fx:id="btnSalir" text="Salir" onAction="#onSalir" styleClass="btn-secondary"/>
             </HBox>
         </VBox>
     </VBox>

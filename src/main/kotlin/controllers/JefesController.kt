@@ -79,7 +79,7 @@ class JefesController {
         //revisq que cumplas con el nivel minimo del jefe sino te manda eror
         val nivel = jugador?.nivel ?: 1
         if (nivel < nivelRequerido) {
-            lblEstado.text = "Necesitas nivel $nivelRequerido para enfrentarte a este jefe! (Tu nivel: $nivel)"
+            lblEstado.text = "Necesitas nivel $nivelRequerido para enfrentarte a este jefe (eres nivel: $nivel)"
             return
         }
 
@@ -98,7 +98,7 @@ class JefesController {
             if (url == null) {
                 //Reviso que todo funcione correctamene sino te saco con mensaje de rror sino esta el archivop
                 lblEstado.text = "Aun falta crear el archivo $pathPantalla"
-                println("ERROR: No se ha encontrado $pathPantalla")
+                println("Error No se ha encontrado $pathPantalla")
                 return
             }
 

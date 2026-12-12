@@ -9,7 +9,8 @@
     "vidaMaxima": 0,
     "rondaMaxima": 0,
     "pociones": 0,
-    "tripleTDesbloqueado": false
+    "tripleTDesbloqueado": false,
+    "RanaDiosDesbloqueado": false
   },
   {
     "nombre": "Igor",
@@ -21,7 +22,8 @@
     "vidaMaxima": 158,
     "rondaMaxima": 40,
     "pociones": 21,
-    "tripleTDesbloqueado": true
+    "tripleTDesbloqueado": true,
+    "RanaDiosDesbloqueado": false
   },
   {
     "nombre": "Jordi",
@@ -33,7 +35,8 @@
     "vidaMaxima": 220,
     "rondaMaxima": 55,
     "pociones": 0,
-    "tripleTDesbloqueado": false
+    "tripleTDesbloqueado": false,
+    "RanaDiosDesbloqueado": false
   },
   {
     "nombre": "joel",
@@ -45,7 +48,8 @@
     "vidaMaxima": 20,
     "rondaMaxima": 1,
     "pociones": 0,
-    "tripleTDesbloqueado": false
+    "tripleTDesbloqueado": false,
+    "RanaDiosDesbloqueado": false
   },
   {
     "nombre": "Igor2",
@@ -57,7 +61,8 @@
     "vidaMaxima": 22,
     "rondaMaxima": 3,
     "pociones": 0,
-    "tripleTDesbloqueado": false
+    "tripleTDesbloqueado": false,
+    "RanaDiosDesbloqueado": false
   },
   {
     "nombre": "Igor3",
@@ -69,6 +74,59 @@
     "vidaMaxima": 30,
     "rondaMaxima": 6,
     "pociones": 0,
-    "tripleTDesbloqueado": false
+    "tripleTDesbloqueado": false,
+    "RanaDiosDesbloqueado": false
+  },
+  {
+    "nombre": "Bocata",
+    "password": "Bocata",
+    "rol": "Triple T",
+    "nivel": 49,
+    "oro": 660,
+    "dano": 61,
+    "vidaMaxima": 81,
+    "rondaMaxima": 22,
+    "pociones": 0,
+    "tripleTDesbloqueado": true,
+    "RanaDiosDesbloqueado": false
+  },
+  {
+    "nombre": "Igor9",
+    "password": "Igor9",
+    "rol": "Triple T",
+    "nivel": 32,
+    "oro": 496,
+    "dano": 36,
+    "vidaMaxima": 66,
+    "rondaMaxima": 9,
+    "pociones": 1,
+    "tripleTDesbloqueado": true,
+    "RanaDiosDesbloqueado": false
+  },
+  {
+    "nombre": "Igor8",
+    "password": "Igor8",
+    "rol": "Caballero",
+    "nivel": 10,
+    "oro": 58,
+    "dano": 14,
+    "vidaMaxima": 34,
+    "rondaMaxima": 5,
+    "pociones": 0,
+    "tripleTDesbloqueado": false,
+    "RanaDiosDesbloqueado": false
+  },
+  {
+    "nombre": "123456",
+    "password": "123456",
+    "rol": "Rana dios",
+    "nivel": 727,
+    "oro": 6439,
+    "dano": 257,
+    "vidaMaxima": 345,
+    "rondaMaxima": 108,
+    "pociones": 0,
+    "tripleTDesbloqueado": true,
+    "RanaDiosDesbloqueado": true
   }
 ]

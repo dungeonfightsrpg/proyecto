@@ -1,18 +1,28 @@
 package controllers
 
+import `class`.ArañaGigante
 import `class`.Caballero
+import `class`.ChamanPeruano
+import `class`.DuendeGuerrero
 import `class`.DuendeIgnifugo
 import `class`.DuendeTonto
 import `class`.EnemigosClass
 import `class`.EspejoMaldito
+import `class`.HombreLobo
 import `class`.Esqueleto
 import `class`.GestorCombate
 import `class`.Minotauro
+import `class`.NigromanteEsqueletico
 import `class`.PrincipeDiablo
 import `class`.SlimeBasura
 import `class`.TripleT
+import `class`.RanaDios
+import `class`.TomElChocolatero
+import `class`.Vampiro
 import `class`.Zombi
 import `class`.jugadoresClass
+import `class`.rubenMogger
+import `class`.spikeLiso
 import datos.GestorUsuarios
 import datos.SesionJuego
 import datos.toJugador
@@ -171,19 +181,20 @@ class OleadasController {
     }
 
     private fun cargarImagenJugador() {
-        //Si el jugador en lugar de tener el personakje por defecto tiene a triple t se pondra a este en caso contrario por defecto al caballero
+        //creo las variables para ver que personaje tiene seleccionado el jugador
         val esTripleT = jugador is TripleT || jugador.rol.equals("Triple T", ignoreCase = true)
+        val esRanaDios = jugador is RanaDios || jugador.rol.equals("Rana dios", ignoreCase = true)
+        //cargo la imagen segun cual personake tenga el jugador elegido
         val ruta = if (esTripleT) {
             "/assets/Caracters/tripleT.png"
-        } else {
+        } else if (esRanaDios){
+            "/assets/Caracters/RanaDios.png"
+        }
+        else {
             "/assets/Caracters/Caballeroatras.png"
         }
 
-        val url = javaClass.getResource(ruta)
-        if (url == null) {
-            println("error en la ruta $ruta")
-            return
-        }
+        val url = javaClass.getResource(ruta) ?: return
         imgJugador.image = Image(url.toExternalForm())
     }
 
@@ -197,13 +208,21 @@ class OleadasController {
             is Minotauro -> "/assets/Caracters/minotauro.png"
             is EspejoMaldito -> "/assets/Caracters/espeja_maldito.png"
             is SlimeBasura -> "/assets/Caracters/slimebasura.png"
+            is Vampiro -> "/assets/Caracters/Vampiro.png"
+            is ArañaGigante -> "/assets/Caracters/ArañaGigante.png"
+            is HombreLobo -> "/assets/Caracters/HombreLobo.png"
+            is NigromanteEsqueletico -> "/assets/Caracters/NigromanteEsqueltico.png"
+            is DuendeGuerrero -> "/assets/Caracters/DuendeGuerrero.png"
+            is ChamanPeruano -> "/assets/Caracters/ChamanPeruano.png"
+            is TomElChocolatero -> "/assets/Caracters/TomElChocolatero.png"
+            is rubenMogger -> "/assets/Caracters/RubenMogger.png"
+            is spikeLiso -> "/assets/Caracters/spikeLiso.png"
             else -> "/assets/Caracters/esqueleto.png"
         }
-        val url = javaClass.getResource(ruta)
+        val url = javaClass.getResource(ruta) ?: javaClass.getResource("/assets/Caracters/esqueleto.png")
         if (url == null) {
             println("no hay ruta $ruta")
             return
         }
-        imgEnemigo.image = Image(url.toExternalForm())
-    }
+        imgEnemigo.image = Image(url.toExternalForm())}
 }

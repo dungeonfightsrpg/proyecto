@@ -12,24 +12,36 @@
       fx:controller="controllers.tiendaController"
       prefWidth="1920"
       prefHeight="1080"
-      spacing="24.0"
+      spacing="14.0"
       stylesheets="@/CSS/tienda.css"
       styleClass="root-pane">
 
     <padding>
-        <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
+        <Insets top="14.0" right="32.0" bottom="16.0" left="32.0"/>
     </padding>
 
-    <VBox alignment="CENTER" spacing="6.0">
-        <Label text="Tienda" styleClass="title-label"/>
-        <Label fx:id="lblOro" text="Oro: 0" styleClass="gold-label"/>
-        <Label fx:id="lblStats" text="" styleClass="stats-label"/>
-        <Label fx:id="lblEstado" text="" styleClass="status-label"/>
-    </VBox>
+    <!-- Cabecera de la tienda con el Duende Mercader saludando -->
+    <HBox alignment="CENTER" spacing="20.0" styleClass="header-container">
+        <!-- Imagen del Duende Mercader como vendedor atendiendo la tienda -->
+        <ImageView fitWidth="90" fitHeight="90" preserveRatio="true">
+            <image>
+                <Image url="@/assets/Caracters/DuendeMercader.png"/>
+            </image>
+        </ImageView>
+        <VBox alignment="CENTER_LEFT" spacing="3.0">
+            <Label text="Tienda del Duende Mercader" styleClass="title-label"/>
+            <HBox spacing="16.0" alignment="CENTER_LEFT">
+                <Label fx:id="lblOro" text="Oro: 0" styleClass="gold-label"/>
+                <Label fx:id="lblStats" text="" styleClass="stats-label"/>
+            </HBox>
+            <Label fx:id="lblEstado" text="what do you want stranger" styleClass="status-label"/>
+        </VBox>
+    </HBox>
 
-    <HBox spacing="28.0" alignment="CENTER" VBox.vgrow="ALWAYS" styleClass="main-container">
+    <HBox spacing="24.0" alignment="CENTER" VBox.vgrow="ALWAYS" styleClass="main-container">
 
-        <VBox spacing="16.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="520" styleClass="shop-section">
+        <VBox spacing="14.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="510" styleClass="shop-section">
+            <!--Seccion de compras de mejoras 1 de dañoo 1 de vida-->
             <Label text="Mejoras" styleClass="section-title"/>
 
             <VBox spacing="8.0" alignment="CENTER" styleClass="item-card">
@@ -45,22 +57,22 @@
             </VBox>
         </VBox>
 
-        <VBox spacing="16.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="520" styleClass="shop-section">
+        <VBox spacing="14.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="510" styleClass="shop-section">
             <Label text="Pociones de Vida" styleClass="section-title"/>
 
             <VBox spacing="10.0" alignment="CENTER" styleClass="item-card">
                 <Label text="Pocion +10 HP" styleClass="item-title"/>
                 <Label text="Cura 10 puntos de vida" styleClass="item-desc"/>
                 <Label fx:id="lblPociones" text="Pociones: 0" styleClass="item-desc"/>
-                <Button text="Comprar Poción (25 Oro)" onAction="#comprarPocion" styleClass="buy-button"/>
+                <Button text="Comprar Pocion (25 Oro)" onAction="#comprarPocion" styleClass="buy-button"/>
             </VBox>
         </VBox>
 
-        <VBox spacing="16.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="520" styleClass="shop-section">
+        <VBox spacing="10.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="510" styleClass="shop-section">
             <Label text="Otros Personajes" styleClass="section-title"/>
 
-            <VBox spacing="10.0" alignment="CENTER" styleClass="item-card">
-                <ImageView fitWidth="120" fitHeight="120" preserveRatio="true">
+            <VBox spacing="4.0" alignment="CENTER" styleClass="character-card">
+                <ImageView fitWidth="66" fitHeight="66" preserveRatio="true">
                     <image>
                         <Image url="@/assets/Caracters/Caballeroatras.png"/>
                     </image>
@@ -70,8 +82,8 @@
                 <Button text="Seleccionar" onAction="#seleccionarPersonajeBase" styleClass="buy-button"/>
             </VBox>
 
-            <VBox spacing="10.0" alignment="CENTER" styleClass="item-card">
-                <ImageView fitWidth="120" fitHeight="120" preserveRatio="true">
+            <VBox spacing="4.0" alignment="CENTER" styleClass="character-card">
+                <ImageView fitWidth="66" fitHeight="66" preserveRatio="true">
                     <image>
                         <Image url="@/assets/Caracters/tripleT.png"/>
                     </image>
@@ -80,8 +92,18 @@
                 <Label text="Desbloquea un nuevo personaje jugable" styleClass="item-desc"/>
                 <Button fx:id="btnTripleT" text="Comprar (150 Oro)" onAction="#comprarPersonajeExtra" styleClass="buy-button"/>
             </VBox>
-        </VBox>
 
+            <VBox spacing="4.0" alignment="CENTER" styleClass="character-card">
+                <ImageView fitWidth="66" fitHeight="66" preserveRatio="true">
+                    <image>
+                        <Image url="@/assets/Caracters/RanaDios.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Rana Dios" styleClass="item-title"/>
+                <Label text="Desbloquea un nuevo personaje jugable" styleClass="item-desc"/>
+                <Button fx:id="btnRanaDios" text="Comprar (500 Oro)" onAction="#comprarRanaDios" styleClass="buy-button"/>
+            </VBox>
+        </VBox>
     </HBox>
 
     <HBox alignment="CENTER">

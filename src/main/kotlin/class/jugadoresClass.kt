@@ -97,13 +97,19 @@ open class jugadoresClass(
 class Caballero(nombre: String = "Caballero") : jugadoresClass(
     nombre = nombre,
     rol = "Caballero",
-    vidaMaximainicial = 22,
-    danoInicial = 8
+    vidaMaximainicial = 25,
+    danoInicial = 5
 )
 
 class TripleT(nombre: String = "Triple T") : jugadoresClass(
     nombre = nombre,
     rol = "Triple T",
-    vidaMaximainicial = 28,
-    danoInicial = 11
+    vidaMaximainicial = 30,
+    danoInicial = 7
+)
+class RanaDios(nombre: String = "RanaDios") : jugadoresClass(
+    nombre = nombre,
+    rol = "Rana dios",
+    vidaMaximainicial = 100,
+    danoInicial = 30
 )

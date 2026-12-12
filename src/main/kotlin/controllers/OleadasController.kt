@@ -209,7 +209,7 @@ class OleadasController {
             is EspejoMaldito -> "/assets/Caracters/espeja_maldito.png"
             is SlimeBasura -> "/assets/Caracters/slimebasura.png"
             is Vampiro -> "/assets/Caracters/Vampiro.png"
-            is ArañaGigante -> "/assets/Caracters/ArañaGigante.png"
+            is ArañaGigante -> "/assets/Caracters/AranaGigante.png"
             is HombreLobo -> "/assets/Caracters/HombreLobo.png"
             is NigromanteEsqueletico -> "/assets/Caracters/NigromanteEsqueltico.png"
             is DuendeGuerrero -> "/assets/Caracters/DuendeGuerrero.png"

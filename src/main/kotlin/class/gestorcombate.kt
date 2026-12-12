@@ -115,7 +115,7 @@ class GestorCombate(
                 jugador.nivel >= 20 -> (1..4).random() == 1
                 jugador.nivel >= 10 -> (1..3).random() == 1
                 jugador.nivel >= 5 -> (1..2).random() == 1
-                else -> (1..3).random() != 2                
+                else -> (1..3).random() != 2
             }
 
             if (subeNivel) {

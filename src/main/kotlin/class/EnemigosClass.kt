@@ -102,7 +102,7 @@ class ArañaGigante(ronda: Int = 1) : EnemigosClass(
     frase = "SHHHHHH"
 )
 class HombreLobo(ronda: Int = 1) : EnemigosClass(
-    nombre = "Araña gigante",
+    nombre = "Hommbre lobo",
     vida = (60..70).random(),
     dano = (11..14).random(),
     recompensaOro = (30..45).random(),
@@ -151,12 +151,19 @@ class rubenMogger(ronda: Int = 1) : EnemigosClass(
     recompensaOro = (12..25).random(),
     frase = "Te voy a moggear"
 )
+class HombreRata(ronda: Int = 1) : EnemigosClass(
+    nombre = "Hombre ratar",
+    vida = (12..13).random(),
+    dano = (4..5).random(),
+    recompensaOro = (5..8).random(),
+    frase = "Quesoooo"
+)
 
 
 
 
 fun crearEnemigoAleatorio(ronda: Int = 1): EnemigosClass {
-    return when ((1..10).random()) {
+    return when ((1..11).random()) {
         1 -> Esqueleto(ronda)
         2 -> Zombi(ronda)
         3 -> DuendeIgnifugo(ronda)
@@ -166,6 +173,7 @@ fun crearEnemigoAleatorio(ronda: Int = 1): EnemigosClass {
         8-> Vampiro(ronda)
         9-> DuendeGuerrero(ronda)
         10-> spikeLiso(ronda)
+        11 -> HombreRata(ronda)
         else -> DuendeTonto(ronda)
     }
 }
@@ -186,6 +194,7 @@ fun crearEnemigoRondaAlta(ronda: Int = 1): EnemigosClass {
         14-> TomElChocolatero(ronda)
         15-> spikeLiso(ronda)
         16-> rubenMogger(ronda)
+        17 -> HombreRata(ronda)
         else -> DuendeTonto(ronda)
     }
 }

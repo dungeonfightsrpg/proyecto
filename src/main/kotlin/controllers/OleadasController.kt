@@ -11,6 +11,7 @@ import `class`.EspejoMaldito
 import `class`.HombreLobo
 import `class`.Esqueleto
 import `class`.GestorCombate
+import `class`.HombreRata
 import `class`.Minotauro
 import `class`.NigromanteEsqueletico
 import `class`.PrincipeDiablo
@@ -217,6 +218,7 @@ class OleadasController {
             is TomElChocolatero -> "/assets/Caracters/TomElChocolatero.png"
             is rubenMogger -> "/assets/Caracters/RubenMogger.png"
             is spikeLiso -> "/assets/Caracters/spikeLiso.png"
+            is HombreRata -> "/assets/Caracters/HombreRata.png"
             else -> "/assets/Caracters/esqueleto.png"
         }
         val url = javaClass.getResource(ruta) ?: javaClass.getResource("/assets/Caracters/esqueleto.png")

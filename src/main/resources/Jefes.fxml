@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="controllers.JefesController"
+           prefWidth="1920"
+           prefHeight="1080"
+           stylesheets="@/CSS/jefes.css"
+           styleClass="root-pane">
+
+    <!-- Imagen del mapa de fondo -->
+    <ImageView fitWidth="1920" fitHeight="1080" preserveRatio="false">
+        <image>
+            <Image url="@/assets/images/mapaJefes.png"/>
+        </image>
+    </ImageView>
+
+    <!-- Le pongo para que sea igual de grande que la pantalla entera -->
+    <Pane prefWidth="1920" prefHeight="1080">
+
+        <!-- Header con el nivel y el titulo-->
+        <VBox layoutX="0" layoutY="24" prefWidth="1920" alignment="CENTER" spacing="6">
+            <Label text="Mapa de Jefes" styleClass="title-label"/>
+            <Label fx:id="lblNivelActual" text="Tu nivel: 1" styleClass="level-label"/>
+            <Label fx:id="lblEstado" text="" styleClass="status-label"/>
+        </VBox>
+
+        <!--Botones puestos donde cada zona del mapa para cada jefe -->
+        <Button fx:id="btnJefe5"
+                layoutX="200"
+                layoutY="430"
+                text="Jefe Nv. 5"
+                onAction="#irJefe5"
+                styleClass="boss-button"/>
+
+
+        <Button fx:id="btnJefe10"
+                layoutX="845"
+                layoutY="540"
+                text="Jefe Nv. 10"
+                onAction="#irJefe10"
+                styleClass="boss-button"/>
+
+
+        <Button fx:id="btnJefe20"
+                layoutX="1495"
+                layoutY="625"
+                text="Jefe Nv. 20"
+                onAction="#irJefe20"
+                styleClass="boss-button"/>
+
+
+        <HBox layoutX="0" layoutY="985" prefWidth="1920" alignment="CENTER">
+            <Button text="Salir al menu" onAction="#volverAlMenu" styleClass="exit-button"/>
+        </HBox>
+
+    </Pane>
+
+</StackPane>

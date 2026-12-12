@@ -15,12 +15,12 @@
     "nombre": "Igor",
     "password": "Igor",
     "rol": "Triple T",
-    "nivel": 97,
-    "oro": 287,
-    "dano": 119,
-    "vidaMaxima": 140,
+    "nivel": 107,
+    "oro": 432,
+    "dano": 130,
+    "vidaMaxima": 158,
     "rondaMaxima": 40,
-    "pociones": 14,
+    "pociones": 21,
     "tripleTDesbloqueado": true
   },
   {
@@ -56,6 +56,18 @@
     "dano": 9,
     "vidaMaxima": 22,
     "rondaMaxima": 3,
+    "pociones": 0,
+    "tripleTDesbloqueado": false
+  },
+  {
+    "nombre": "Igor3",
+    "password": "Igor3",
+    "rol": "Caballero",
+    "nivel": 9,
+    "oro": 95,
+    "dano": 16,
+    "vidaMaxima": 30,
+    "rondaMaxima": 6,
     "pociones": 0,
     "tripleTDesbloqueado": false
   }

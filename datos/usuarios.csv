@@ -1,6 +1,7 @@
 nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado
 HOLA;igor;Caballero;0;0;0;0;0;0;false
-Igor;Igor;Triple T;97;287;119;140;40;14;true
+Igor;Igor;Triple T;107;432;130;158;40;21;true
 Jordi;EwnizEv5;Caballero;201;2090;207;220;55;0;false
 joel;12345;Caballero;1;0;7;20;1;0;false
 Igor2;Igor2;Caballero;3;76;9;22;3;0;false
+Igor3;Igor3;Caballero;9;95;16;30;6;0;false

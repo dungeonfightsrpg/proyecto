@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="controllers.CombateJefeController"
+           prefWidth="1920"
+           prefHeight="1080"
+           stylesheets="@/CSS/Oleadas.css"
+           styleClass="root-pane">
+
+    <VBox spacing="24" alignment="CENTER" maxWidth="1100" styleClass="main-container">
+        <Label fx:id="lblTituloJefe" text="JEFE NIVEL 20 - reino dle volcan" styleClass="title-label"/>
+
+        <HBox spacing="20" alignment="CENTER" styleClass="cards-row">
+            <Label fx:id="lblStatsJugador" text="Nv. 20 | Daño: 0 | Oro: 0 | Pociones: 0" styleClass="field-label"/>
+        </HBox>
+
+        <HBox spacing="48" alignment="CENTER" styleClass="cards-row">
+            <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS" minWidth="320" maxWidth="450" styleClass="card-panel">
+                <ImageView fx:id="imgJugador" fitWidth="200" fitHeight="200" preserveRatio="true"/>
+                <Label fx:id="lblNombreJugador" text="Jugador" styleClass="title-label"/>
+                <Label fx:id="lblVidaJugador" text="Vida: 0/0" styleClass="field-label"/>
+            </VBox>
+
+            <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS" minWidth="320" maxWidth="450" styleClass="card-panel">
+                <ImageView fx:id="imgEnemigo" fitWidth="200" fitHeight="200" preserveRatio="true"/>
+                <Label fx:id="lblNombreEnemigo" text="REY del volcan" styleClass="title-label"/>
+                <Label fx:id="lblVidaEnemigo" text="Vida: 320" styleClass="field-label"/>
+            </VBox>
+        </HBox>
+<!-- zona de los botones de accion-->
+        <VBox spacing="14" alignment="CENTER" maxWidth="940" styleClass="card-panel">
+            <Label fx:id="lblMensaje" text="Combate contra el Jefe Final de Nivel 20" wrapText="true" styleClass="field-label"/>
+            <HBox spacing="20" alignment="CENTER">
+                <Button fx:id="btnAtacar" text="Atacar" onAction="#onAtacar" styleClass="btn-primary"/>
+                <Button fx:id="btnAtacarEspecial" text="Ataque especial" onAction="#onAtacarespecial" styleClass="btn-primary"/>
+                <Button fx:id="btnPocion" text="Usar Pocion(0)" onAction="#onUsarPocion" styleClass="btn-primary"/>
+                <Button fx:id="btnSalir" text="Volver al mapa" onAction="#onSalir" styleClass="btn-secondary"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</StackPane>

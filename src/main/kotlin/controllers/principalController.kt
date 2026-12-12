@@ -78,7 +78,21 @@ class PrincipalController {
     }
 
     fun actJefes(event: ActionEvent) {
-        cambiarPantalla(event, "FALTA POR HACER")
+        sincronizarJugador()
+        try {
+            val loader = FXMLLoader(javaClass.getResource("/Jefes.fxml"))
+            val root = loader.load<Parent>()
+
+
+
+            val stage = (event.source as Node).scene.window as Stage
+            stage.scene = Scene(root, 1920.0, 1080.0)
+            root.requestLayout()
+            stage.show()
+        } catch (e: Exception) {
+            println("ERROR: No se ha podido cargar el menu jefes: ${e.message}")
+            e.printStackTrace()
+        }
     }
 
     fun actOleadas(event: ActionEvent) {
@@ -101,6 +115,8 @@ class PrincipalController {
     }
 
     fun actCerrarSesion(event: ActionEvent) {
+        //utilizo el convertidor de json a csv
+        gestorUsuarios.convertirJsonACsv()
         jugador = null
         SesionJuego.jugadorActual = null
         cambiarPantalla(event, "/registro.fxml")

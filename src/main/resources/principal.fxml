@@ -7,9 +7,11 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.control.Menu?>
@@ -18,33 +20,82 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
-    fx:controller="controllers.PrincipalController"
-    prefWidth="1920"
-    prefHeight="1080"
-    spacing="24.0"
-    alignment="CENTER"
-    stylesheets="@CSS/principal.css"
-    style="-fx-background-color: #1A1412;">
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="controllers.PrincipalController"
+           prefWidth="1920"
+           prefHeight="1080"
+           stylesheets="@CSS/principal.css"
+           style="-fx-background-color: #1A1412;">
 
-    <padding>
-        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
-    </padding>
+    <VBox spacing="24.0" alignment="CENTER">
+        <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+        </padding>
 
-    <ImageView fitWidth="1536"
-               fitHeight="400"
-               preserveRatio="true">
-        <Image url="@assets/images/BannerMenu.png"/>
-    </ImageView>
+        <ImageView fitWidth="1536"
+                   fitHeight="400"
+                   preserveRatio="true">
+            <Image url="@assets/images/BannerMenu.png"/>
+        </ImageView>
 
-    <Region prefHeight="10.0"/>
+        <Region prefHeight="10.0"/>
 
-    <Button text="JEFES" fx:id="btnJefes" onAction="#actJefes" focusTraversable="false" styleClass="btn-jefes"/>
-    <Button text="OLEADAS" fx:id="btnOleadas" onAction="#actOleadas" focusTraversable="false" styleClass="btn-oleadas"/>
-    <Button text="TIENDA" fx:id="btnTienda" onAction="#actTienda" focusTraversable="false" styleClass="btn-tienda"/>
+        <Button text="JEFES" fx:id="btnJefes" onAction="#actJefes" focusTraversable="false" styleClass="btn-jefes"/>
+        <Button text="OLEADAS" fx:id="btnOleadas" onAction="#actOleadas" focusTraversable="false" styleClass="btn-oleadas"/>
+        <Button text="TIENDA" fx:id="btnTienda" onAction="#actTienda" focusTraversable="false" styleClass="btn-tienda"/>
 
-    <Region prefHeight="15.0"/>
+        <Region prefHeight="15.0"/>
 
-    <Button text="CERRAR SESIÓN" fx:id="btnCerrarSesion" onAction="#actCerrarSesion" focusTraversable="false" styleClass="btn-cerrar-sesion"/>
+        <Button text="CERRAR SESION" fx:id="btnCerrarSesion" onAction="#actCerrarSesion" focusTraversable="false" styleClass="btn-cerrar-sesion"/>
+    </VBox>
 
-</VBox>
+    <!-- boton ranking-->
+    <Button text="RANKING"
+            fx:id="btnRanking"
+            onAction="#abrirRankingPopup"
+            focusTraversable="false"
+            styleClass="btn-ranking"
+            StackPane.alignment="BOTTOM_RIGHT">
+        <StackPane.margin>
+            <Insets bottom="30.0" right="35.0"/>
+        </StackPane.margin>
+    </Button>
+
+    <!-- sistemsa de popup del reanking-->
+    <!--Pongo el pop invisible y cuando le den al botn se hara visible-->
+
+    <StackPane fx:id="popupRanking"
+
+               visible="false"
+               managed="false"
+               style="-fx-background-color: rgba(0, 0, 0, 0.75);">
+
+        <VBox alignment="CENTER"
+              spacing="16.0"
+              maxWidth="680"
+              maxHeight="470"
+              styleClass="popup-ranking">
+            <padding>
+                <Insets top="28.0" right="36.0" bottom="28.0" left="36.0"/>
+            </padding>
+
+            <Label text="TOP 3 JUGADORES" styleClass="ranking-titulo"/>
+
+            <VBox spacing="10.0" alignment="CENTER_LEFT" prefWidth="580">
+                <Label fx:id="lblTop1" text="1. ---" styleClass="ranking-fila"/>
+                <Label fx:id="lblTop2" text="2. ---" styleClass="ranking-fila"/>
+                <Label fx:id="lblTop3" text="3. ---" styleClass="ranking-fila"/>
+            </VBox>
+
+            <Separator prefWidth="580"/>
+
+            <Label text="TU POSICION" styleClass="ranking-subtitulo"/>
+            <Label fx:id="lblMiUsuario" text="Tu: ---" styleClass="ranking-tu-usuario"/>
+
+            <Region prefHeight="6.0"/>
+
+            <Button text="CERRAR" onAction="#cerrarRankingPopup" focusTraversable="false" styleClass="btn-cerrar-popup"/>
+        </VBox>
+    </StackPane>
+
+</StackPane>

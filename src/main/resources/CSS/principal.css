@@ -87,3 +87,80 @@
     -fx-scale-x: 0.97;
     -fx-scale-y: 0.97;
 }
+
+.btn-ranking {
+    -fx-font-family: "Impact", "Trebuchet MS", sans-serif;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+    -fx-pref-width: 210px;
+    -fx-pref-height: 58px;
+    -fx-cursor: hand;
+    -fx-background-color: linear-gradient(to bottom, #B8860B 0%, #704E04 100%);
+    -fx-border-color: #FFD700;
+    -fx-border-width: 3px;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.85), 10, 0.0, 0, 4);
+}
+
+.btn-ranking:hover {
+    -fx-background-color: linear-gradient(to bottom, #FFD700 0%, #B8860B 100%);
+    -fx-text-fill: #1A1412;
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+}
+
+.popup-ranking {
+    -fx-background-color: #241B17;
+    -fx-border-color: #FFD700;
+    -fx-border-width: 4px;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 18px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.95), 25, 0.4, 0, 8);
+}
+
+.ranking-titulo {
+    -fx-font-family: "Impact", "Trebuchet MS", sans-serif;
+    -fx-font-size: 32px;
+    -fx-text-fill: #FFD700;
+}
+
+.ranking-subtitulo {
+    -fx-font-family: "Trebuchet MS", sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B8A99A;
+}
+
+.ranking-fila {
+    -fx-font-family: "Trebuchet MS", sans-serif;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.ranking-tu-usuario {
+    -fx-font-family: "Trebuchet MS", sans-serif;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #69F0AE;
+}
+
+.btn-cerrar-popup {
+    -fx-font-family: "Impact", "Trebuchet MS", sans-serif;
+    -fx-font-size: 20px;
+    -fx-text-fill: #FFFFFF;
+    -fx-pref-width: 180px;
+    -fx-pref-height: 48px;
+    -fx-cursor: hand;
+    -fx-background-color: linear-gradient(to bottom, #8B0000 0%, #4A0000 100%);
+    -fx-border-color: #FFD700;
+    -fx-border-width: 2px;
+    -fx-background-radius: 14px;
+    -fx-border-radius: 12px;
+}
+
+.btn-cerrar-popup:hover {
+    -fx-background-color: linear-gradient(to bottom, #C62828 0%, #8E0000 100%);
+}

@@ -25,16 +25,18 @@ class tiendaController {
 
     @FXML private lateinit var lblOro: Label
     @FXML private lateinit var lblPociones: Label
+    @FXML private lateinit var lblPocionVeneno: Label
     @FXML private lateinit var lblStats: Label
     @FXML private lateinit var lblEstado: Label
     @FXML private lateinit var btnTripleT: Button
     @FXML private lateinit var btnJOJOPearl: Button
     @FXML private lateinit var btnRanaDios: Button
-
-    private var oroLocal = 150
+    @FXML private lateinit var btnPocionVeneno: Button
     private var oroJOJO = 500
+    private var oroLocal = 150
     private var oroRana = 750
     private var pocionesLocal = 0
+    private var tieneVenenoLocal = false
     private var desbloqueadoTripleT = false
     private var desbloqueadoJOJO = false
     private var desbloqueadoRana = false
@@ -83,24 +85,27 @@ class tiendaController {
 
     @FXML
     fun comprarMejoraDano() {
+        //coste a descontar al oro
         val coste = 50
         if (!descontarOro(coste)) {
-            mostrarEstado("¡No tienes suficiente oro! Necesitas $coste de oro para mejorar el daño.")
+            mostrarEstado("No tienes suficiente oro! Necesitas $coste de oro para mejorar el dano.")
             return
         }
 
         jugador?.let { j ->
             j.dano += 1
             guardarPartidaActual()
-            mostrarEstado("¡Daño aumentado a ${j.dano}! (-$coste oro)")
-        } ?: mostrarEstado("¡Daño mejorado en modo prueba! (-$coste oro)")
+            mostrarEstado("Dano aumentado a ${j.dano}! (-$coste oro)")
+        } ?: mostrarEstado("Dano mejorado en modo prueba! (-$coste oro)")
 
         actualizarHUD()
     }
 
     @FXML
     fun comprarMejoraVida() {
+        //coste a descontar al oro
         val coste = 50
+        //en caso de no llegar al oro suficiente 50) te manda mensaje de error
         if (!descontarOro(coste)) {
             mostrarEstado("No tienes suficiente oro! Necesitas $coste de oro para mejorar la vida.")
             return
@@ -118,9 +123,10 @@ class tiendaController {
 
     @FXML
     fun comprarPocion() {
+        //coste de la pocion
         val coste = 30
         if (!descontarOro(coste)) {
-            mostrarEstado("No tienes oro, necesitas $coste de oro para comprar una pocion.")
+            mostrarEstado("No ttienes oro necesitas $coste de oro para comprar una pocion.")
             return
         }
 
@@ -130,7 +136,36 @@ class tiendaController {
             mostrarEstado("Pocion comprada cura de 10 de HP. Tienes ${j.pociones}.")
         } ?: run {
             pocionesLocal += 1
-            mostrarEstado("Poción comprada cura 10 de hp. Tienes $pocionesLocal.")
+            mostrarEstado("Pocion comprada cura 10 de hp Tienes $pocionesLocal.")
+        }
+
+        actualizarHUD()
+    }
+
+    @FXML
+    fun comprarPocionVeneno() {
+        //coste de la pocion de veneno (maximo 1)
+        val coste = 150
+        val yaTiene = jugador?.pocionVeneno ?: tieneVenenoLocal
+
+        if (yaTiene) {
+            mostrarEstado("Ya tienes 1 Pocion de Veneno maximo 1")
+            actualizarHUD()
+            return
+        }
+
+        if (!descontarOro(coste)) {
+            mostrarEstado("No tienes oro necesitas $coste de oro para comprar la pocion de veneno.")
+            return
+        }
+
+        jugador?.let { j ->
+            j.pocionVeneno = true
+            guardarPartidaActual()
+            mostrarEstado("Pocion de veneno comprada quita 15% de vida al enemigo.")
+        } ?: run {
+            tieneVenenoLocal = true
+            mostrarEstado("Pocion de veneno comprada quita 15% de vida al enemigo.")
         }
 
         actualizarHUD()
@@ -166,7 +201,7 @@ class tiendaController {
         if (actual == null) {
             if (!desbloqueadoTripleT) {
                 if (oroLocal < coste) {
-                    mostrarEstado("Necesitas $coste de oro para desbloquear a Triple T.")
+                    mostrarEstado(" Necesitas $coste de oro para desbloquear a Triple T.")
                     return
                 }
                 oroLocal -= coste
@@ -179,7 +214,7 @@ class tiendaController {
 
         if (!desbloqueadoTripleT) {
             if (!actual.gastarOro(coste)) {
-                mostrarEstado("Necesitas $coste de oro para desbloquear a Triple T.")
+                mostrarEstado(" Necesitas $coste de oro para desbloquear a Triple T.")
                 return
             }
             desbloqueadoTripleT = true
@@ -198,7 +233,7 @@ class tiendaController {
         jugador = nuevo
         SesionJuego.jugadorActual = nuevo
         guardarPartidaActual()
-        mostrarEstado("Triple T equipado")
+        mostrarEstado("Triple T equipado ")
         actualizarHUD()
     }
 
@@ -311,7 +346,7 @@ class tiendaController {
             root.requestLayout()
             stage.show()
         } catch (e: Exception) {
-            println("ERROR al volver al menú: ${e.message}")
+            println("ERROR al volver al menu: ${e.message}")
             e.printStackTrace()
         }
     }
@@ -335,6 +370,7 @@ class tiendaController {
         nivel = origen.nivel
         rondaMaxima = origen.rondaMaxima
         pociones = origen.pociones
+        pocionVeneno = origen.pocionVeneno
 
         val baseTemp = when (origen) {
             is TripleT -> TripleT(origen.nombre)
@@ -351,10 +387,12 @@ class tiendaController {
         dano += bonusDano
     }
 
+    //funcion que se encarga de actualizar los valores de la tienda como el oro o la cantidad de pociones
     private fun actualizarHUD() {
         val j = jugador
         val oroActual = j?.oro ?: oroLocal
         val pocionesActuales = j?.pociones ?: pocionesLocal
+        val tieneVenenoActual = j?.pocionVeneno ?: tieneVenenoLocal
 
         if (::lblOro.isInitialized) {
             lblOro.text = "Oro: $oroActual"
@@ -362,13 +400,21 @@ class tiendaController {
         if (::lblPociones.isInitialized) {
             lblPociones.text = "Pociones cura 10 HP: $pocionesActuales"
         }
+        if (::lblPocionVeneno.isInitialized) {
+            lblPocionVeneno.text = if (tieneVenenoActual) " 1/1" else " 0/1"
+        }
+        if (::btnPocionVeneno.isInitialized) {
+            btnPocionVeneno.isDisable = tieneVenenoActual
+            btnPocionVeneno.text = if (tieneVenenoActual) "Comprada solo puedes tener 1)" else "Comprar Veneno (120 Oro)"
+        }
         if (::lblStats.isInitialized && j != null) {
-            lblStats.text = "${j.rol} | Vida: ${j.vida}/${j.vidaMaxima} | Daño: ${j.dano}"
+            lblStats.text = "${j.rol} | Vida: ${j.vida}/${j.vidaMaxima} | Dano: ${j.dano}"
         }
         if (::btnTripleT.isInitialized) {
             btnTripleT.text = when {
                 j is TripleT -> "Equipado"
                 desbloqueadoTripleT -> "Equipar (Desbloqueado)"
+                //si no tienes desbloqueado te indica el precio
                 else -> "Comprar (150 Oro)"
             }
         }
@@ -376,6 +422,7 @@ class tiendaController {
             btnJOJOPearl.text = when {
                 j is JOJOPearl -> "Equipado"
                 desbloqueadoJOJO -> "Equipar (Desbloqueado)"
+                //si no tienes desbloqueado te indica el precio
                 else -> "Comprar (500 Oro)"
             }
         }
@@ -383,6 +430,7 @@ class tiendaController {
             btnRanaDios.text = when {
                 j is RanaDios -> "Equipado"
                 desbloqueadoRana -> "Equipar (Desbloqueado)"
+                //si no tienes desbloqueado te indica el precio
                 else -> "Comprar (750 Oro)"
             }
         }

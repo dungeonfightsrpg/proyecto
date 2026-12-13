@@ -39,6 +39,7 @@ class CombateJefeController {
     @FXML private lateinit var btnAtacar: Button
     @FXML private lateinit var btnAtacarEspecial: Button
     @FXML private lateinit var btnPocion: Button
+    @FXML private lateinit var btnPocionVeneno: Button
     @FXML private lateinit var btnSalir: Button
 
     private lateinit var jugador: jugadoresClass
@@ -93,7 +94,7 @@ class CombateJefeController {
                     vida = 120,
                     dano = (14..18).random(),
                     oro = 100,
-                    frase = "Te ejecutaré"
+                    frase = "Te ejecutare"
                 ),
                 "/assets/Caracters/ReyDelCastillo.png",
                 (1..2).random()
@@ -101,8 +102,8 @@ class CombateJefeController {
             20, 25 -> Triple(
                 crearEnemigoJefe(
                     nombreJefe = "Rey del volcan",
-                    vida = 200,
-                    dano = (28..38).random(),
+                    vida = 210,
+                    dano = (29..39).random(),
                     oro = 175,
                     frase = "Te voy a quemar"
                 ),
@@ -112,8 +113,8 @@ class CombateJefeController {
             50 -> Triple(
                 crearEnemigoJefe(
                     nombreJefe = "Rey de la isla MR. J",
-                    vida = 500,
-                    dano = (60..65).random(),
+                    vida = 525,
+                    dano = (61..66).random(),
                     oro = 350,
                     frase = "No te va a gustar lo que va a pasar, nadie sale de mi isla"
                 ),
@@ -189,16 +190,38 @@ class CombateJefeController {
         actualizarVista()
     }
 
+    @FXML
+    private fun onUsarPocionVeneno() {
+        if (!::gestor.isInitialized || gestor.combateTerminado) return
+        val jefe = gestor.jefe
+        val danoVeneno = jugador.usarPocionVeneno(jefe)
+        if (danoVeneno <= 0) {
+            lblMensaje.text = "No tienes ninguna pocion de veneno."
+            actualizarVista()
+            return
+        }
+
+        lblMensaje.text = if (jefe.vida <= 0) {
+            "Usas Pocion de Veneno (-$danoVeneno HP) contra ${jefe.nombre}! Rematalo con un ataque."
+        } else {
+            "Usas Pocion de Veneno! ${jefe.nombre} pierde $danoVeneno HP (10% de su vida)."
+        }
+
+        guardarProgreso()
+        actualizarVista()
+    }
+
     // En caso de que el combate haya terminado desactivo los botones
     private fun comprobarFinCombate() {
         if (gestor.combateTerminado) {
             btnAtacar.isDisable = true
             btnAtacarEspecial.isDisable = true
             btnPocion.isDisable = true
+            if (::btnPocionVeneno.isInitialized) btnPocionVeneno.isDisable = true
         }
     }
 
-    // Botón para salir al principal (mismo sistema que en oleadas)
+    // Boton para salir al principal (mismo sistema que en oleadas)
     @FXML
     private fun onSalir(event: ActionEvent) {
         try {
@@ -239,12 +262,17 @@ class CombateJefeController {
     }
 
     private fun actualizarVista() {
-        lblStatsJugador.text = "Nv. ${jugador.nivel} | Daño: ${jugador.dano} | Oro: ${jugador.oro} | Pociones: ${jugador.pociones}"
+        lblStatsJugador.text = "Nv. ${jugador.nivel} | Dano: ${jugador.dano} | Oro: ${jugador.oro} | Pociones: ${jugador.pociones}"
         lblNombreJugador.text = "${jugador.nombre} (${jugador.rol})"
         lblVidaJugador.text = "Vida: ${jugador.vida}/${jugador.vidaMaxima}"
 
         btnPocion.text = "Usar Pocion (${jugador.pociones})"
         btnPocion.isDisable = gestor.combateTerminado || jugador.pociones <= 0 || jugador.vida >= jugador.vidaMaxima
+
+        if (::btnPocionVeneno.isInitialized) {
+            btnPocionVeneno.text = if (jugador.pocionVeneno) "Veneno (1/1)" else "Veneno (0/1)"
+            btnPocionVeneno.isDisable = gestor.combateTerminado || !jugador.pocionVeneno || gestor.jefe.vida <= 0
+        }
 
         val jefe = gestor.jefe
         lblNombreEnemigo.text = jefe.nombre

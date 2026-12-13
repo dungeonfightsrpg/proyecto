@@ -41,18 +41,18 @@
     <HBox spacing="24.0" alignment="CENTER" VBox.vgrow="ALWAYS" styleClass="main-container">
 
         <VBox spacing="14.0" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="500" styleClass="shop-section">
-            <!-- Seccion de compras de mejoras 1 de daño y 1 de vida -->
+            <!-- Seccion de compras de mejoras 1 de dano y 1 de vida -->
             <Label text="Mejoras" styleClass="section-title"/>
 
             <VBox spacing="8.0" alignment="CENTER" styleClass="item-card">
-                <Label text="Mejorar Daño +1" styleClass="item-title"/>
+                <Label text="Mejorar Dano +1" styleClass="item-title"/>
                 <Label text="Aumenta el ataque del personaje" styleClass="item-desc"/>
                 <Button text="Comprar (50 Oro)" onAction="#comprarMejoraDano" styleClass="buy-button"/>
             </VBox>
 
             <VBox spacing="8.0" alignment="CENTER" styleClass="item-card">
                 <Label text="Mejorar Vida +1" styleClass="item-title"/>
-                <Label text="Aumenta la vida máxima" styleClass="item-desc"/>
+                <Label text="Aumenta la vida maxima" styleClass="item-desc"/>
                 <Button text="Comprar (50 Oro)" onAction="#comprarMejoraVida" styleClass="buy-button"/>
             </VBox>
         </VBox>
@@ -65,6 +65,13 @@
                 <Label text="Cura 10 puntos de vida" styleClass="item-desc"/>
                 <Label fx:id="lblPociones" text="Pociones: 0" styleClass="item-desc"/>
                 <Button text="Comprar Pocion (30 Oro)" onAction="#comprarPocion" styleClass="buy-button"/>
+            </VBox>
+
+            <VBox spacing="10.0" alignment="CENTER" styleClass="item-card">
+                <Label text="Pocion de Veneno" styleClass="item-title"/>
+                <Label text="Quita 15% de vida al enemigo (Max. 1)" styleClass="item-desc"/>
+                <Label fx:id="lblPocionVeneno" text="0/1" styleClass="item-desc"/>
+                <Button fx:id="btnPocionVeneno" text="Comprar Veneno 120 de oro" onAction="#comprarPocionVeneno" styleClass="buy-button"/>
             </VBox>
         </VBox>
 

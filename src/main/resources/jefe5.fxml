@@ -14,34 +14,35 @@
            stylesheets="@/CSS/JefesCombate.css"
            styleClass="root-pane">
 
-    <VBox spacing="24" alignment="CENTER" maxWidth="1260" styleClass="main-container">
+    <VBox spacing="24" alignment="CENTER" maxWidth="1300" styleClass="main-container">
         <Label fx:id="lblTituloJefe" text="JEFE NIVEL 5 - Bosque" styleClass="title-label"/>
 
         <HBox spacing="20" alignment="CENTER" styleClass="cards-row">
             <Label fx:id="lblStatsJugador" text="Nv. 5 | Daño: 0 | Oro: 0 | Pociones: 0" styleClass="field-label"/>
         </HBox>
 
-        <HBox spacing="48" alignment="CENTER" maxWidth="1220" styleClass="cards-row">
-            <VBox spacing="12" alignment="CENTER" prefWidth="390" minWidth="320" maxWidth="430" styleClass="card-panel">
+        <HBox spacing="52" alignment="CENTER" maxWidth="1260" styleClass="cards-row">
+            <VBox spacing="12" alignment="CENTER" prefWidth="400" minWidth="320" maxWidth="440" styleClass="card-panel">
                 <ImageView fx:id="imgJugador" fitWidth="200" fitHeight="200" preserveRatio="true"/>
                 <Label fx:id="lblNombreJugador" text="Jugador" styleClass="title-label"/>
                 <Label fx:id="lblVidaJugador" text="Vida: 0/0" styleClass="field-label"/>
             </VBox>
 
-            <VBox spacing="14" alignment="CENTER" prefWidth="480" minWidth="400" maxWidth="520" styleClass="card-panel">
-                <ImageView fx:id="imgEnemigo" fitWidth="245" fitHeight="245" preserveRatio="true"/>
+            <VBox spacing="14" alignment="CENTER" prefWidth="520" minWidth="430" maxWidth="560" styleClass="card-panel">
+                <ImageView fx:id="imgEnemigo" fitWidth="270" fitHeight="270" preserveRatio="true"/>
                 <Label fx:id="lblNombreEnemigo" text="Rey del Bosque" styleClass="title-label"/>
-                <Label fx:id="lblVidaEnemigo" text="Vida: 60" styleClass="field-label"/>
+                <Label fx:id="lblVidaEnemigo" text="Vida: 90" styleClass="field-label"/>
             </VBox>
         </HBox>
 
-        <VBox spacing="16" alignment="CENTER" maxWidth="960" styleClass="card-panel">
+        <VBox spacing="16" alignment="CENTER" maxWidth="1100" styleClass="card-panel">
             <Label fx:id="lblMensaje" text="Combate contra el Jefe de Nivel 5" wrapText="true" styleClass="field-label"/>
             <HBox spacing="20" alignment="CENTER">
                 <Button fx:id="btnAtacar" text="Atacar" onAction="#onAtacar" styleClass="btn-primary"/>
                 <Button fx:id="btnAtacarEspecial" text="Ataque especial" onAction="#onAtacarespecial" styleClass="btn-primary"/>
                 <Button fx:id="btnPocion" text="Usar Poción (0)" onAction="#onUsarPocion" styleClass="btn-primary"/>
-                <Button fx:id="btnSalir" text="Volver al mapa" onAction="#onSalir" styleClass="btn-secondary"/>
+                <Button fx:id="btnPocionVeneno" text="Veneno (0/1)" onAction="#onUsarPocionVeneno" styleClass="btn-veneno"/>
+                <Button fx:id="btnSalir" text="Salir" onAction="#onSalir" styleClass="btn-secondary"/>
             </HBox>
         </VBox>
     </VBox>

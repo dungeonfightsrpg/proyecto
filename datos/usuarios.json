@@ -11,7 +11,8 @@
     "pociones": 0,
     "tripleTDesbloqueado": false,
     "RanaDiosDesbloqueado": false,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "Igor",
@@ -25,7 +26,8 @@
     "pociones": 21,
     "tripleTDesbloqueado": true,
     "RanaDiosDesbloqueado": false,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "Jordi",
@@ -39,7 +41,8 @@
     "pociones": 0,
     "tripleTDesbloqueado": false,
     "RanaDiosDesbloqueado": false,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "joel",
@@ -53,7 +56,8 @@
     "pociones": 0,
     "tripleTDesbloqueado": false,
     "RanaDiosDesbloqueado": false,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "Igor2",
@@ -67,7 +71,8 @@
     "pociones": 0,
     "tripleTDesbloqueado": false,
     "RanaDiosDesbloqueado": false,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "Igor3",
@@ -81,7 +86,8 @@
     "pociones": 0,
     "tripleTDesbloqueado": false,
     "RanaDiosDesbloqueado": false,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "Bocata",
@@ -95,7 +101,8 @@
     "pociones": 0,
     "tripleTDesbloqueado": true,
     "RanaDiosDesbloqueado": false,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "Igor9",
@@ -109,7 +116,8 @@
     "pociones": 1,
     "tripleTDesbloqueado": true,
     "RanaDiosDesbloqueado": false,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "Igor8",
@@ -123,7 +131,8 @@
     "pociones": 0,
     "tripleTDesbloqueado": false,
     "RanaDiosDesbloqueado": false,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "123456",
@@ -137,20 +146,22 @@
     "pociones": 0,
     "tripleTDesbloqueado": true,
     "RanaDiosDesbloqueado": true,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": false,
+    "pocionVeneno": false
   },
   {
     "nombre": "prueba1",
     "password": "prueba1",
-    "rol": "Rana dios",
-    "nivel": 89,
-    "oro": 3878,
-    "dano": 113,
-    "vidaMaxima": 168,
-    "rondaMaxima": 50,
-    "pociones": 0,
+    "rol": "JOJO Pearl",
+    "nivel": 130,
+    "oro": 3865,
+    "dano": 149,
+    "vidaMaxima": 215,
+    "rondaMaxima": 66,
+    "pociones": 27,
     "tripleTDesbloqueado": true,
     "RanaDiosDesbloqueado": true,
-    "JOJOPearlDesbloqueado": false
+    "JOJOPearlDesbloqueado": true,
+    "pocionVeneno": false
   }
 ]

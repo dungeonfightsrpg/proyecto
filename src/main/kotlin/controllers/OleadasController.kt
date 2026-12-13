@@ -62,6 +62,7 @@ class OleadasController {
     @FXML private lateinit var btnAtacar: Button
     @FXML private lateinit var btnAtacarEspecial: Button
     @FXML private lateinit var btnPocion: Button
+    @FXML private lateinit var btnPocionVeneno: Button
     @FXML private lateinit var btnSalir: Button
 
     private lateinit var jugador: jugadoresClass
@@ -105,6 +106,7 @@ class OleadasController {
             btnAtacar.isDisable = true
             btnAtacarEspecial.isDisable = true
             if (::btnPocion.isInitialized) btnPocion.isDisable = true
+            if (::btnPocionVeneno.isInitialized) btnPocionVeneno.isDisable = true
         }
     }
 
@@ -120,6 +122,7 @@ class OleadasController {
             btnAtacar.isDisable = true
             btnAtacarEspecial.isDisable = true
             if (::btnPocion.isInitialized) btnPocion.isDisable = true
+            if (::btnPocionVeneno.isInitialized) btnPocionVeneno.isDisable = true
         }
     }
 
@@ -128,6 +131,28 @@ class OleadasController {
         if (!::gestor.isInitialized) return
 
         lblMensaje.text = gestor.usarPocion()
+        guardarProgresoCombate()
+        actualizarVista()
+    }
+
+    @FXML
+    private fun onUsarPocionVeneno() {
+        if (!::gestor.isInitialized || gestor.combateTerminado) return
+
+        val enemigo = gestor.enemigoActual
+        val danoVeneno = jugador.usarPocionVeneno(enemigo)
+        if (danoVeneno <= 0) {
+            lblMensaje.text = "No tienes ninguna pocion de veneno."
+            actualizarVista()
+            return
+        }
+
+        lblMensaje.text = if (enemigo.vida <= 0) {
+            "Usas Pocion de Veneno (-$danoVeneno HP) y derrotas a ${enemigo.nombre}! Pulsa Atacar para continuar."
+        } else {
+            "Usas Pocion de Veneno! ${enemigo.nombre} pierde $danoVeneno HP (10% de su vida)."
+        }
+
         guardarProgresoCombate()
         actualizarVista()
     }
@@ -175,14 +200,18 @@ class OleadasController {
     private fun actualizarVista() {
         //actualizo a tiempo real las estats
         lblOleada.text = "Oleada ${gestor.rondaActual}"
-        lblStatsJugador.text = "Nv. ${jugador.nivel} | Daño: ${jugador.dano} | Oro: ${jugador.oro} | Pociones: ${jugador.pociones} | Ronda máx: ${jugador.rondaMaxima}"
+        lblStatsJugador.text = "Nv. ${jugador.nivel} | Dano: ${jugador.dano} | Oro: ${jugador.oro} | Pociones: ${jugador.pociones} | Ronda max: ${jugador.rondaMaxima}"
 
         lblNombreJugador.text = "${jugador.nombre} (${jugador.rol})"
         lblVidaJugador.text = "Vida: ${jugador.vida}/${jugador.vidaMaxima}"
 
         if (::btnPocion.isInitialized) {
-            btnPocion.text = "Usar Poción (${jugador.pociones})"
+            btnPocion.text = "Usar Pocion (${jugador.pociones})"
             btnPocion.isDisable = gestor.combateTerminado || jugador.pociones <= 0 || jugador.vida >= jugador.vidaMaxima
+        }
+        if (::btnPocionVeneno.isInitialized) {
+            btnPocionVeneno.text = if (jugador.pocionVeneno) "Veneno (1/1)" else "Veneno (0/1)"
+            btnPocionVeneno.isDisable = gestor.combateTerminado || !jugador.pocionVeneno || gestor.enemigoActual.vida <= 0
         }
 //creo la variable enemigo que es el enemigoactual que a tocado por sorteo
         val enemigo = gestor.enemigoActual

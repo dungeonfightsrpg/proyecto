@@ -24,7 +24,8 @@ data class UsuarioGuardado(
     val pociones: Int = 0,
     val tripleTDesbloqueado: Boolean = false,
     val RanaDiosDesbloqueado: Boolean = false,
-    val JOJOPearlDesbloqueado: Boolean = false
+    val JOJOPearlDesbloqueado: Boolean = false,
+    val pocionVeneno: Boolean = false
 )
 
 // Convierte los datos guardados en un personaje jugable
@@ -42,6 +43,7 @@ fun UsuarioGuardado.toJugador(): jugadoresClass {
     personaje.vida = personaje.vidaMaxima
     personaje.rondaMaxima = rondaMaxima.coerceAtLeast(1)
     personaje.pociones = pociones.coerceAtLeast(0)
+    personaje.pocionVeneno = pocionVeneno
     return personaje
 }
 
@@ -92,7 +94,8 @@ class GestorUsuarios {
                 pociones = 0,
                 tripleTDesbloqueado = false,
                 RanaDiosDesbloqueado = false,
-                JOJOPearlDesbloqueado = false
+                JOJOPearlDesbloqueado = false,
+                pocionVeneno = false
             )
 
             lista.add(nuevo)
@@ -164,7 +167,8 @@ class GestorUsuarios {
                     pociones = jugador.pociones,
                     tripleTDesbloqueado = desbloqueadoFinal,
                     RanaDiosDesbloqueado = desbloqueadoFinal2,
-                    JOJOPearlDesbloqueado = desbloqueadoFinal3
+                    JOJOPearlDesbloqueado = desbloqueadoFinal3,
+                    pocionVeneno = jugador.pocionVeneno
                 )
                 guardarTodo(lista)
             }
@@ -184,11 +188,11 @@ class GestorUsuarios {
             archivoJson.writeText(gson.toJson(lista))
 
             val lineasCsv = mutableListOf(
-                "nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado;JOJOPearlDesbloqueado"
+                "nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado;JOJOPearlDesbloqueado;pocionVeneno"
             )
             for (u in lista) {
                 lineasCsv.add(
-                    "${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado};${u.JOJOPearlDesbloqueado}"
+                    "${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado};${u.JOJOPearlDesbloqueado};${u.pocionVeneno}"
                 )
             }
             archivoCsv.writeText(lineasCsv.joinToString("\n"))
@@ -261,7 +265,8 @@ class GestorUsuarios {
                                 pociones = partes.getOrNull(8)?.toIntOrNull()?.coerceAtLeast(0) ?: 0,
                                 tripleTDesbloqueado = partes.getOrNull(9)?.toBooleanStrictOrNull() ?: (partes[2] == "Triple T"),
                                 RanaDiosDesbloqueado = partes.getOrNull(10)?.toBooleanStrictOrNull() ?: (partes[2] == "Rana dios"),
-                                JOJOPearlDesbloqueado = partes.getOrNull(11)?.toBooleanStrictOrNull() ?: (partes[2] == "JOJO Pearl")
+                                JOJOPearlDesbloqueado = partes.getOrNull(11)?.toBooleanStrictOrNull() ?: (partes[2] == "JOJO Pearl"),
+                                pocionVeneno = partes.getOrNull(12)?.toBooleanStrictOrNull() ?: false
                             )
                         } else {
                             println("AVISO: linea mal puesta en el csv: $linea")
@@ -287,7 +292,7 @@ class GestorUsuarios {
                 println("$ultimoError")
                 return false
             }
-
+//lee er archivo json para luego convertirlo en csv
             val textoJson = archivoJson.readText()
             if (textoJson.isBlank()) {
                 ultimoError = "El archivo ${archivoJson.path} esta vacio"
@@ -299,11 +304,11 @@ class GestorUsuarios {
             val listaUsuarios: List<UsuarioGuardado> = gson.fromJson(textoJson, tipo) ?: emptyList()
 
             val lineasCsv = mutableListOf(
-                "nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado;JOJOPearlDesbloqueado"
+                "nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado;JOJOPearlDesbloqueado;pocionVeneno"
             )
             for (u in listaUsuarios) {
                 lineasCsv.add(
-                    "${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado};${u.JOJOPearlDesbloqueado}"
+                    "${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado};${u.JOJOPearlDesbloqueado};${u.pocionVeneno}"
                 )
             }
 

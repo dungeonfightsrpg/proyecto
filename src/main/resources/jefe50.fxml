@@ -38,12 +38,13 @@
         </HBox>
 
         <!-- zona de los botones de accion-->
-        <VBox spacing="14" alignment="CENTER" maxWidth="940" styleClass="card-panel">
+        <VBox spacing="14" alignment="CENTER" maxWidth="1100" styleClass="card-panel">
             <Label fx:id="lblMensaje" text="Combate contra el Jefe Final de Nivel 50" wrapText="true" styleClass="field-label"/>
             <HBox spacing="20" alignment="CENTER">
                 <Button fx:id="btnAtacar" text="Atacar" onAction="#onAtacar" styleClass="btn-primary"/>
                 <Button fx:id="btnAtacarEspecial" text="Ataque especial" onAction="#onAtacarespecial" styleClass="btn-primary"/>
                 <Button fx:id="btnPocion" text="Usar Pocion(0)" onAction="#onUsarPocion" styleClass="btn-primary"/>
+                <Button fx:id="btnPocionVeneno" text="Veneno (0/1)" onAction="#onUsarPocionVeneno" styleClass="btn-veneno"/>
                 <Button fx:id="btnSalir" text="Salir" onAction="#onSalir" styleClass="btn-secondary"/>
             </HBox>
         </VBox>

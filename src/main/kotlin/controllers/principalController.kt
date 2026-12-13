@@ -3,6 +3,7 @@ package controllers
 import `class`.jugadoresClass
 import datos.GestorUsuarios
 import datos.SesionJuego
+import datos.UsuarioGuardado
 import datos.toJugador
 import javafx.event.ActionEvent
 import javafx.fxml.FXML
@@ -10,12 +11,20 @@ import javafx.fxml.FXMLLoader
 import javafx.scene.Node
 import javafx.scene.Parent
 import javafx.scene.Scene
+import javafx.scene.control.Label
+import javafx.scene.layout.StackPane
 import javafx.stage.Stage
 
 class PrincipalController {
 
     var jugador: jugadoresClass? = null
     private val gestorUsuarios = GestorUsuarios()
+
+    @FXML private lateinit var popupRanking: StackPane
+    @FXML private lateinit var lblTop1: Label
+    @FXML private lateinit var lblTop2: Label
+    @FXML private lateinit var lblTop3: Label
+    @FXML private lateinit var lblMiUsuario: Label
 
     @FXML
     fun initialize() {
@@ -120,5 +129,50 @@ class PrincipalController {
         jugador = null
         SesionJuego.jugadorActual = null
         cambiarPantalla(event, "/registro.fxml")
+    }
+
+    @FXML
+    //funcion para que active el pop up como visible si le das click
+    fun abrirRankingPopup() {
+        sincronizarJugador()
+        val ordenados = gestorUsuarios.cargarDesdeJson()
+            .sortedWith(
+                //Sirve para ir de mayor a menor comparando unicamente la rondmaxima
+                compareByDescending<UsuarioGuardado> { it.rondaMaxima }
+                    .thenByDescending { it.nivel }
+                    .thenByDescending { it.oro }
+            )
+//devuelve los puestos y las rondas y nivel de los jugadores
+        fun formatear(pos: Int, u: UsuarioGuardado?): String {
+            if (u == null) return "#$pos  No hay jugadores"
+            val ronda = u.rondaMaxima.coerceAtLeast(1)
+            val nivel = u.nivel.coerceAtLeast(1)
+            return "#$pos  ${u.nombre} (${u.rol}) ronda: $ronda | nvl $nivel"
+        }
+
+        lblTop1.text = formatear(1, ordenados.getOrNull(0))
+        lblTop2.text = formatear(2, ordenados.getOrNull(1))
+        lblTop3.text = formatear(3, ordenados.getOrNull(2))
+
+        val activo = jugador ?: SesionJuego.jugadorActual
+        if (activo != null) {
+            val indice = ordenados.indexOfFirst { it.nombre.equals(activo.nombre, ignoreCase = true) }
+            if (indice != -1) {
+                lblMiUsuario.text = formatear(indice + 1, ordenados[indice])
+            } else {
+                lblMiUsuario.text = "${activo.nombre} (${activo.rol}) ronda: ${activo.rondaMaxima}  Nvl ${activo.nivel}"
+            }
+        } else {
+            lblMiUsuario.text = "No hay jugadores aun:("
+        }
+//pone el pop up del fxml como visible
+        popupRanking.isVisible = true
+        popupRanking.isManaged = true
+    }
+//funcion para poner el pop como invisible
+    @FXML
+    fun cerrarRankingPopup() {
+        popupRanking.isVisible = false
+        popupRanking.isManaged = false
     }
 }

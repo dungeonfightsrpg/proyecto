@@ -145,7 +145,7 @@ class tiendaController {
     @FXML
     fun comprarPocionVeneno() {
         //coste de la pocion de veneno (maximo 1)
-        val coste = 150
+        val coste = 120
         val yaTiene = jugador?.pocionVeneno ?: tieneVenenoLocal
 
         if (yaTiene) {

@@ -202,9 +202,9 @@ class CombateJefeController {
         }
 
         lblMensaje.text = if (jefe.vida <= 0) {
-            "Usas Pocion de Veneno (-$danoVeneno HP) contra ${jefe.nombre}! Rematalo con un ataque."
+            "Usas Pocion de Veneno (-$danoVeneno HP) contra ${jefe.nombre} Rematalo con un ataque."
         } else {
-            "Usas Pocion de Veneno! ${jefe.nombre} pierde $danoVeneno HP (10% de su vida)."
+            "Pocion de veneno usada ${jefe.nombre} pierde $danoVeneno (15% de su vida)."
         }
 
         guardarProgreso()

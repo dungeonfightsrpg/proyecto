@@ -30,6 +30,7 @@ class tiendaController {
     @FXML private lateinit var btnRanaDios: Button
 
     private var oroLocal = 150
+    private var oroRana = 600
     private var pocionesLocal = 0
     private var desbloqueadoTripleT = false
     private var desbloqueadoRana = false
@@ -115,7 +116,7 @@ class tiendaController {
     @FXML
     fun comprarPocion() {
         //coste de la pocion
-        val coste = 25
+        val coste = 30
         if (!descontarOro(coste)) {
             mostrarEstado("No ttienes oro necesitas $coste de oro para comprar una pocion.")
             return
@@ -201,16 +202,16 @@ class tiendaController {
 
     @FXML
     fun comprarRanaDios(event: ActionEvent) {
-        val coste = 500
+        val coste = 600
         val actual = jugador
 
         if (actual == null) {
             if (!desbloqueadoRana) {
-                if (oroLocal < coste) {
+                if (oroRana< coste) {
                     mostrarEstado("Necesitas $coste de oro para desbloquear a Rana Dios.")
                     return
                 }
-                oroLocal -= coste
+                oroRana -= coste
                 desbloqueadoRana = true
             }
             mostrarEstado("Rana Dios equipado")
@@ -332,7 +333,7 @@ class tiendaController {
                 j is RanaDios -> "Equipado"
                 desbloqueadoRana -> "Equipar (Desbloqueado)"
                 //si no tienes desbloqueado te indica el precio
-                else -> "Comprar (500 Oro)"
+                else -> "Comprar (600 Oro)"
             }
         }
     }

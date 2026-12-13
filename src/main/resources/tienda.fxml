@@ -45,13 +45,13 @@
             <Label text="Mejoras" styleClass="section-title"/>
 
             <VBox spacing="8.0" alignment="CENTER" styleClass="item-card">
-                <Label text="Mejorar Daño" styleClass="item-title"/>
+                <Label text="Mejorar Daño +1" styleClass="item-title"/>
                 <Label text="Aumenta el ataque del personaje" styleClass="item-desc"/>
                 <Button text="Comprar (50 Oro)" onAction="#comprarMejoraDano" styleClass="buy-button"/>
             </VBox>
 
             <VBox spacing="8.0" alignment="CENTER" styleClass="item-card">
-                <Label text="Mejorar Vida" styleClass="item-title"/>
+                <Label text="Mejorar Vida +1" styleClass="item-title"/>
                 <Label text="Aumenta la vida máxima" styleClass="item-desc"/>
                 <Button text="Comprar (50 Oro)" onAction="#comprarMejoraVida" styleClass="buy-button"/>
             </VBox>
@@ -64,7 +64,7 @@
                 <Label text="Pocion +10 HP" styleClass="item-title"/>
                 <Label text="Cura 10 puntos de vida" styleClass="item-desc"/>
                 <Label fx:id="lblPociones" text="Pociones: 0" styleClass="item-desc"/>
-                <Button text="Comprar Pocion (25 Oro)" onAction="#comprarPocion" styleClass="buy-button"/>
+                <Button text="Comprar Pocion (30 Oro)" onAction="#comprarPocion" styleClass="buy-button"/>
             </VBox>
         </VBox>
 
@@ -101,7 +101,7 @@
                 </ImageView>
                 <Label text="Rana Dios" styleClass="item-title"/>
                 <Label text="Desbloquea un nuevo personaje jugable" styleClass="item-desc"/>
-                <Button fx:id="btnRanaDios" text="Comprar (500 Oro)" onAction="#comprarRanaDios" styleClass="buy-button"/>
+                <Button fx:id="btnRanaDios" text="Comprar (600 Oro)" onAction="#comprarRanaDios" styleClass="buy-button"/>
             </VBox>
         </VBox>
     </HBox>

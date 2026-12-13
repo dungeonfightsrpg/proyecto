@@ -131,9 +131,13 @@ class GestorCombate(
             rondaActual += 1
             jugador.registrarRonda(rondaActual)
             // creo al enemigo segun la ronda
-            enemigoActual = if (rondaActual >= 10) {
+            enemigoActual = if (rondaActual >= 30) {
+                crearEnemigoRondaMuyAlta(rondaActual)
+            }else if(rondaActual >= 10){
                 crearEnemigoRondaAlta(rondaActual)
-            } else {
+            }
+
+            else {
                 crearEnemigoAleatorio(rondaActual)
             }
 

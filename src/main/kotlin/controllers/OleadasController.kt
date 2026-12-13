@@ -1,6 +1,8 @@
 package controllers
 
 import `class`.ArañaGigante
+import `class`.AventureroExperimentadoMaldito
+import `class`.AventureroNovato
 import `class`.Caballero
 import `class`.ChamanPeruano
 import `class`.DuendeGuerrero
@@ -10,8 +12,10 @@ import `class`.EnemigosClass
 import `class`.EspejoMaldito
 import `class`.HombreLobo
 import `class`.Esqueleto
+import `class`.GargolaMaldita
 import `class`.GestorCombate
 import `class`.HombreRata
+import `class`.Lamuerte
 import `class`.Minotauro
 import `class`.NigromanteEsqueletico
 import `class`.PrincipeDiablo
@@ -21,6 +25,7 @@ import `class`.RanaDios
 import `class`.TomElChocolatero
 import `class`.Vampiro
 import `class`.Zombi
+import `class`.jojoElMaldito
 import `class`.jugadoresClass
 import `class`.rubenMogger
 import `class`.spikeLiso
@@ -158,12 +163,14 @@ class OleadasController {
 
     private fun guardarProgresoCombate() {
         if (::jugador.isInitialized) {
+            //guardo el jugador actual y actualizo las estats nuevas del personaje al json y csv
             SesionJuego.jugadorActual = jugador
             gestorUsuarios.actualizarStats(jugador)
         }
     }
 
     private fun actualizarVista() {
+        //actualizo a tiempo real las estats
         lblOleada.text = "Oleada ${gestor.rondaActual}"
         lblStatsJugador.text = "Nv. ${jugador.nivel} | Daño: ${jugador.dano} | Oro: ${jugador.oro} | Pociones: ${jugador.pociones} | Ronda máx: ${jugador.rondaMaxima}"
 
@@ -174,7 +181,7 @@ class OleadasController {
             btnPocion.text = "Usar Poción (${jugador.pociones})"
             btnPocion.isDisable = gestor.combateTerminado || jugador.pociones <= 0 || jugador.vida >= jugador.vidaMaxima
         }
-
+//creo la variable enemigo que es el enemigoactual que a tocado por sorteo
         val enemigo = gestor.enemigoActual
         lblNombreEnemigo.text = enemigo.nombre
         lblVidaEnemigo.text = "Vida: ${enemigo.vida}"
@@ -219,6 +226,11 @@ class OleadasController {
             is rubenMogger -> "/assets/Caracters/RubenMogger.png"
             is spikeLiso -> "/assets/Caracters/spikeLiso.png"
             is HombreRata -> "/assets/Caracters/HombreRata.png"
+            is GargolaMaldita -> "/assets/Caracters/gargolaMaldita.png"
+            is AventureroNovato -> "/assets/Caracters/jovenAventurero.png"
+            is AventureroExperimentadoMaldito -> "/assets/Caracters/AventureroExperimentadoMaldito.png"
+            is jojoElMaldito -> "/assets/Caracters/JOJOElMaldito.png"
+            is Lamuerte -> "/assets/Caracters/lamuerte.png"
             else -> "/assets/Caracters/esqueleto.png"
         }
         val url = javaClass.getResource(ruta) ?: javaClass.getResource("/assets/Caracters/esqueleto.png")

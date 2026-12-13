@@ -3,7 +3,8 @@ package `class`
 class GestorCombateJefe(
     private val jugador: jugadoresClass,
     val jefe: EnemigosClass,
-    val nivelesRecompensa: Int = 2
+    val frase: String,
+    val nivelesRecompensa: Int = (1..3).random()
 ) {
     var combateTerminado: Boolean = false
         private set

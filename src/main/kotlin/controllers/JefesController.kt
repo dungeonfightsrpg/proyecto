@@ -16,12 +16,13 @@ import javafx.scene.control.Label
 import javafx.stage.Stage
 
 class JefesController {
-//inicio las variables
+    // inicio las variables
     @FXML private lateinit var lblNivelActual: Label
     @FXML private lateinit var lblEstado: Label
     @FXML private lateinit var btnJefe5: Button
     @FXML private lateinit var btnJefe10: Button
     @FXML private lateinit var btnJefe20: Button
+    @FXML private lateinit var btnJefe40: Button
 
     private val gestorUsuarios = GestorUsuarios()
     private var jugador: jugadoresClass? = null
@@ -43,10 +44,12 @@ class JefesController {
     private fun actualizarEstadoBotones() {
         val nivel = jugador?.nivel ?: 1
         lblNivelActual.text = "Tu nivel actual: $nivel"
-//niveles re  queridos para cada jefe
+
+        // niveles requeridos para cada jefe
         configurarBotonJefe(btnJefe5, "Rey del bosque", 5, nivel)
         configurarBotonJefe(btnJefe10, "Rey del castillo", 10, nivel)
-        configurarBotonJefe(btnJefe20, "Rey del volcan", 20, nivel)
+        configurarBotonJefe(btnJefe20, "Rey del volcan", 25, nivel)
+        configurarBotonJefe(btnJefe40, "La isla maldita", 50, nivel)
     }
 
     private fun configurarBotonJefe(boton: Button, nombre: String, nivelRequerido: Int, nivelJugador: Int) {
@@ -55,7 +58,7 @@ class JefesController {
             boton.text = "$nombre (Nv. $nivelRequerido)"
             boton.styleClass.add("boss-button")
         } else {
-            boton.text = "🔒 $nombre (Req. Nv. $nivelRequerido)"
+            boton.text = "$nombre (Req. Nv. $nivelRequerido)"
             boton.styleClass.add("boss-locked")
         }
     }
@@ -72,11 +75,16 @@ class JefesController {
 
     @FXML
     fun irJefe20(event: ActionEvent) {
-        intentarEntrarJefe(event, nivelRequerido = 20, rutaFxml = "/jefe20.fxml")
+        intentarEntrarJefe(event, nivelRequerido = 25, rutaFxml = "/jefe25.fxml")
+    }
+
+    @FXML
+    fun irJefe50(event: ActionEvent) {
+        intentarEntrarJefe(event, nivelRequerido = 50, rutaFxml = "/jefe50.fxml")
     }
 
     private fun intentarEntrarJefe(event: ActionEvent, nivelRequerido: Int, rutaFxml: String) {
-        //revisq que cumplas con el nivel minimo del jefe sino te manda eror
+        // reviso que cumplas con el nivel minimo del jefe sino te manda error
         val nivel = jugador?.nivel ?: 1
         if (nivel < nivelRequerido) {
             lblEstado.text = "Necesitas nivel $nivelRequerido para enfrentarte a este jefe (eres nivel: $nivel)"
@@ -87,7 +95,7 @@ class JefesController {
     }
 
     @FXML
-    //para volver al menu
+    // para volver al menu
     fun volverAlMenu(event: ActionEvent) {
         cambiarPantalla(event, "/principal.fxml")
     }
@@ -96,7 +104,7 @@ class JefesController {
         try {
             val url = javaClass.getResource(pathPantalla)
             if (url == null) {
-                //Reviso que todo funcione correctamene sino te saco con mensaje de rror sino esta el archivop
+                // Reviso que todo funcione correctamente sino te saco con mensaje de error si no esta el archivo
                 lblEstado.text = "Aun falta crear el archivo $pathPantalla"
                 println("Error No se ha encontrado $pathPantalla")
                 return

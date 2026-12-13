@@ -3,19 +3,16 @@ package controllers
 import `class`.Caballero
 import `class`.EnemigosClass
 import `class`.GestorCombateJefe
-import `class`.Minotauro
-import `class`.PrincipeDiablo
-import `class`.TripleT
 import `class`.RanaDios
-import `class`.Zombi
+import `class`.TripleT
 import `class`.jugadoresClass
 import datos.GestorUsuarios
 import datos.SesionJuego
 import datos.toJugador
-import javafx.fxml.FXML
 import javafx.event.ActionEvent
-import javafx.scene.Node
+import javafx.fxml.FXML
 import javafx.fxml.FXMLLoader
+import javafx.scene.Node
 import javafx.scene.Parent
 import javafx.scene.Scene
 import javafx.scene.control.Button
@@ -48,11 +45,13 @@ class CombateJefeController {
     private val gestorUsuarios = GestorUsuarios()
     private var nivelJefeActual: Int = 5
 
-
     @FXML
     fun initialize() {
+        //mira que en el titulo este el nombre del nivel y si falla te manda ante la dudad al de nivel 5
         val titulo = if (::lblTituloJefe.isInitialized) lblTituloJefe.text else ""
         val nivelDetectado = when {
+            titulo.contains("50") -> 50
+            titulo.contains("25") -> 25
             titulo.contains("20") -> 20
             titulo.contains("10") -> 10
             else -> 5
@@ -72,29 +71,70 @@ class CombateJefeController {
         personaje.vida = personaje.vidaMaxima
         SesionJuego.jugadorActual = personaje
         this.jugador = personaje
-//le asigno las estats a los jefes
+
+        // Asigno stats y frase a los jefes
         val (enemigoJefe, rutaSpriteJefe, nivelesRecompensa) = when (nivelJefe) {
             5 -> Triple(
-                crearEnemigoJefe("Rey del bosque", vida = 60, dano = (10..12).random(), oro = 50),
+                crearEnemigoJefe(
+                    //redeclaro las variables con los valores de cada jefe
+                    nombreJefe = "Rey del bosque",
+                    vida = 90,
+                    dano = (10..12).random(),
+                    oro = 50,
+                    frase = "Fuera de mi bosque!!"
+                ),
+                "/assets/Caracters/ReyDelBosque.png",
+                1
+            )
+            10 -> Triple(
+                crearEnemigoJefe(
+                    nombreJefe = "Rey del castillo",
+                    vida = 120,
+                    dano = (14..18).random(),
+                    oro = 100,
+                    frase = "Te ejecutaré"
+                ),
+                "/assets/Caracters/ReyDelCastillo.png",
+                (1..2).random()
+            )
+            20, 25 -> Triple(
+                crearEnemigoJefe(
+                    nombreJefe = "Rey del volcan",
+                    vida = 200,
+                    dano = (28..38).random(),
+                    oro = 175,
+                    frase = "Te voy a quemar"
+                ),
+                "/assets/Caracters/ReyDelVolcan.png",
+                (2..3).random()
+            )
+            50 -> Triple(
+                crearEnemigoJefe(
+                    nombreJefe = "Rey de la isla MR. J",
+                    vida = 400,
+                    dano = (50..55).random(),
+                    oro = 325,
+                    frase = "No te va a gustar lo que va a pasar, nadie sale de mi isla"
+                ),
+                "/assets/Caracters/ReyDeLaIslaMRJ.png",
+                (4..5).random()
+            )
+            else -> Triple(
+                crearEnemigoJefe(
+                    nombreJefe = "Rey del bosque",
+                    vida = 60,
+                    dano = (10..12).random(),
+                    oro = 50,
+                    frase = "Fuera de mi bosque!!"
+                ),
                 "/assets/Caracters/ReyDelBosque.png",
                 2
             )
-            10 -> Triple(
-                crearEnemigoJefe("Rey del castillo", vida = 100, (12..18).random(), oro = 100),
-                "/assets/Caracters/ReyDelCastillo.png",
-                3
-            )
-            else -> Triple(
-                crearEnemigoJefe("Rey del volcan", vida = 150, dano = (25..35).random(), oro = 175),
-                "/assets/Caracters/ReyDelVolcan.png",
-                5
-            )
         }
 
-        this.gestor = GestorCombateJefe(personaje, enemigoJefe, nivelesRecompensa)
-
+        this.gestor = GestorCombateJefe(personaje, enemigoJefe, enemigoJefe.frase, nivelesRecompensa)
         lblTituloJefe.text = "COMBATE DE JEFE - NIVEL $nivelJefe"
-        lblMensaje.text = "¡${enemigoJefe.nombre} te desafía! (${enemigoJefe.frase})"
+        lblMensaje.text = "${enemigoJefe.nombre} te ha dicho: \"${enemigoJefe.frase}\""
 
         btnAtacar.isDisable = false
         btnAtacarEspecial.isDisable = false
@@ -103,14 +143,21 @@ class CombateJefeController {
         cargarImagenEnemigo(rutaSpriteJefe)
         actualizarVista()
     }
-//En lugar de crear los enemigos jefes como los otros los creo de una manera unica para poder tunear mejor la vida y daño
-    private fun crearEnemigoJefe(nombreJefe: String, vida: Int, dano: Int, oro: Int): EnemigosClass {
+
+    // Creo los jefes con stats y frase personalizados
+    private fun crearEnemigoJefe(
+        nombreJefe: String,
+        vida: Int,
+        dano: Int,
+        oro: Int,
+        frase: String
+    ): EnemigosClass {
         return object : EnemigosClass(
             nombre = nombreJefe,
             vida = vida,
             dano = dano,
             recompensaOro = oro,
-            frase = "Nadie sale vivo de mi arena"
+            frase = frase
         ) {}
     }
 
@@ -136,10 +183,12 @@ class CombateJefeController {
     private fun onUsarPocion() {
         if (!::gestor.isInitialized) return
         lblMensaje.text = gestor.usarPocion()
+        //guardo progreso en json y csv despuies de la accion para restar las botellas usadas y actualizo la vista para que veas cuantass te quedan llamando a la funcioon
         guardarProgreso()
         actualizarVista()
     }
-//en caso de que el combate haya temrinado desactivo los botones
+
+    // En caso de que el combate haya terminado desactivo los botones
     private fun comprobarFinCombate() {
         if (gestor.combateTerminado) {
             btnAtacar.isDisable = true
@@ -147,7 +196,8 @@ class CombateJefeController {
             btnPocion.isDisable = true
         }
     }
-//boton para salir al principal mismo sistema que usamos en oleadas
+
+    // Botón para salir al principal (mismo sistema que en oleadas)
     @FXML
     private fun onSalir(event: ActionEvent) {
         try {
@@ -178,9 +228,8 @@ class CombateJefeController {
             println("ERROR al salir del jefe: ${e.message}")
             e.printStackTrace()
         }
-
-
     }
+
     private fun guardarProgreso() {
         if (::jugador.isInitialized) {
             SesionJuego.jugadorActual = jugador
@@ -204,13 +253,10 @@ class CombateJefeController {
     private fun cargarImagenJugador() {
         val esTripleT = jugador is TripleT || jugador.rol.equals("Triple T", ignoreCase = true)
         val esRanaDios = jugador is RanaDios || jugador.rol.equals("Rana dios", ignoreCase = true)
-        val ruta = if (esTripleT) {
-            "/assets/Caracters/tripleT.png"
-        } else if (esRanaDios){
-            "/assets/Caracters/RanaDios.png"
-        }
-        else {
-            "/assets/Caracters/Caballeroatras.png"
+        val ruta = when {
+            esTripleT -> "/assets/Caracters/tripleT.png"
+            esRanaDios -> "/assets/Caracters/RanaDios.png"
+            else -> "/assets/Caracters/Caballeroatras.png"
         }
 
         val url = javaClass.getResource(ruta) ?: return

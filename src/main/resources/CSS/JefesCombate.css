@@ -1,0 +1,101 @@
+.root-pane {
+    -fx-background-color: radial-gradient(center 65% 45%, radius 85%, #2a1018 0%, #12151c 55%, #090b10 100%);
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 14px;
+    -fx-padding: 24px;
+}
+
+.main-container {
+    -fx-padding: 18px;
+}
+
+.cards-row {
+    -fx-padding: 10px 0px 10px 0px;
+}
+
+.card-panel {
+    -fx-background-color: rgba(15, 23, 42, 0.78);
+    -fx-background-radius: 14px;
+    -fx-border-color: rgba(248, 250, 252, 0.16);
+    -fx-border-radius: 14px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 22px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.65), 22, 0.25, 0, 8);
+}
+
+/* Panel  para el jefe final */
+.boss-card-panel {
+    -fx-background-color: rgba(45, 12, 20, 0.85);
+    -fx-background-radius: 16px;
+    -fx-border-color: #f59e0b;
+    -fx-border-radius: 16px;
+    -fx-border-width: 2.5px;
+    -fx-padding: 28px;
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.35), 28, 0.3, 0, 0);
+}
+
+.title-label {
+    -fx-text-fill: #fef3c7;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 8, 0.4, 0, 2);
+}
+
+.field-label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to bottom, #ef4444, #b91c1c);
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-border-color: #fca5a5;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 12px 24px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0.2, 0, 3);
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to bottom, #f87171, #dc2626);
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #991b1b;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.btn-secondary {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-border-color: #64748b;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 12px 24px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #475569;
+}
+
+.btn-secondary:pressed {
+    -fx-background-color: #1e293b;
+}
+.boss-name-label {
+    -fx-text-fill: #f6e0a8;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.9), 8, 0.45, 0, 2);
+}

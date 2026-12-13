@@ -110,6 +110,6 @@ class TripleT(nombre: String = "Triple T") : jugadoresClass(
 class RanaDios(nombre: String = "RanaDios") : jugadoresClass(
     nombre = nombre,
     rol = "Rana dios",
-    vidaMaximainicial = 100,
-    danoInicial = 30
+    vidaMaximainicial = 80,
+    danoInicial = 25
 )

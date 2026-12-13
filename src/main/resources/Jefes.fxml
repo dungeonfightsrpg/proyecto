@@ -33,30 +33,34 @@
             <Label fx:id="lblEstado" text="" styleClass="status-label"/>
         </VBox>
 
-        <!--Botones puestos donde cada zona del mapa para cada jefe -->
+        <!-- Botones puestos en cada zona del mapa para cada jefe -->
         <Button fx:id="btnJefe5"
-                layoutX="200"
+                layoutX="180"
                 layoutY="430"
-                text="Jefe Nv. 5"
+                text="Jefe Nvl 5"
                 onAction="#irJefe5"
                 styleClass="boss-button"/>
 
-
         <Button fx:id="btnJefe10"
-                layoutX="845"
-                layoutY="540"
-                text="Jefe Nv. 10"
+                layoutX="640"
+                layoutY="500"
+                text="Jefe Nvl 10"
                 onAction="#irJefe10"
                 styleClass="boss-button"/>
 
-
         <Button fx:id="btnJefe20"
-                layoutX="1495"
-                layoutY="625"
-                text="Jefe Nv. 20"
+                layoutX="1020"
+                layoutY="550"
+                text="Jefe Nvl 20"
                 onAction="#irJefe20"
                 styleClass="boss-button"/>
 
+        <Button fx:id="btnJefe40"
+                layoutX="1490"
+                layoutY="550"
+                text="Jefe Nvl 50"
+                onAction="#irJefe50"
+                styleClass="boss-button"/>
 
         <HBox layoutX="0" layoutY="985" prefWidth="1920" alignment="CENTER">
             <Button text="Salir al menu" onAction="#volverAlMenu" styleClass="exit-button"/>

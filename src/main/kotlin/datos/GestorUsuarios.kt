@@ -3,7 +3,7 @@ package datos
 import `class`.Caballero
 import `class`.TripleT
 import `class`.RanaDios
-
+import `class`.JOJOPearl
 import `class`.jugadoresClass
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonSyntaxException
@@ -23,7 +23,8 @@ data class UsuarioGuardado(
     val rondaMaxima: Int = 1,
     val pociones: Int = 0,
     val tripleTDesbloqueado: Boolean = false,
-    val RanaDiosDesbloqueado: Boolean = false
+    val RanaDiosDesbloqueado: Boolean = false,
+    val JOJOPearlDesbloqueado: Boolean = false
 )
 
 // Convierte los datos guardados en un personaje jugable
@@ -31,6 +32,7 @@ fun UsuarioGuardado.toJugador(): jugadoresClass {
     val personaje: jugadoresClass = when (rol) {
         "Triple T" -> TripleT(nombre = nombre)
         "Rana dios" -> RanaDios(nombre = nombre)
+        "JOJO Pearl" -> JOJOPearl(nombre = nombre)
         else -> Caballero(nombre = nombre)
     }
     personaje.nivel = nivel.coerceAtLeast(1)
@@ -89,7 +91,8 @@ class GestorUsuarios {
                 rondaMaxima = 1,
                 pociones = 0,
                 tripleTDesbloqueado = false,
-                RanaDiosDesbloqueado = false
+                RanaDiosDesbloqueado = false,
+                JOJOPearlDesbloqueado = false
             )
 
             lista.add(nuevo)
@@ -131,7 +134,12 @@ class GestorUsuarios {
     }
 
     // actualizo los datos y los guardo en csv y en json
-    fun actualizarStats(jugador: jugadoresClass, tripleTDesbloqueado: Boolean? = null, RanaDiosDesbloqueado: Boolean? = null) {
+    fun actualizarStats(
+        jugador: jugadoresClass,
+        tripleTDesbloqueado: Boolean? = null,
+        RanaDiosDesbloqueado: Boolean? = null,
+        JOJOPearlDesbloqueado: Boolean? = null
+    ) {
         try {
             val lista = cargarDesdeJson().toMutableList()
             val index = lista.indexOfFirst { it.nombre.equals(jugador.nombre, ignoreCase = true) }
@@ -143,9 +151,10 @@ class GestorUsuarios {
                     ?: (actual.tripleTDesbloqueado || jugador is TripleT)
                 val desbloqueadoFinal2 = RanaDiosDesbloqueado
                     ?: (actual.RanaDiosDesbloqueado || jugador is RanaDios)
+                val desbloqueadoFinal3 = JOJOPearlDesbloqueado
+                    ?: (actual.JOJOPearlDesbloqueado || jugador is JOJOPearl)
 
                 lista[index] = actual.copy(
-                    // datos a guardar
                     rol = jugador.rol,
                     nivel = jugador.nivel,
                     oro = jugador.oro,
@@ -154,7 +163,8 @@ class GestorUsuarios {
                     rondaMaxima = mejorRonda,
                     pociones = jugador.pociones,
                     tripleTDesbloqueado = desbloqueadoFinal,
-                    RanaDiosDesbloqueado = desbloqueadoFinal2
+                    RanaDiosDesbloqueado = desbloqueadoFinal2,
+                    JOJOPearlDesbloqueado = desbloqueadoFinal3
                 )
                 guardarTodo(lista)
             }
@@ -173,9 +183,13 @@ class GestorUsuarios {
 
             archivoJson.writeText(gson.toJson(lista))
 
-            val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado")
+            val lineasCsv = mutableListOf(
+                "nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado;JOJOPearlDesbloqueado"
+            )
             for (u in lista) {
-                lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado}")
+                lineasCsv.add(
+                    "${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado};${u.JOJOPearlDesbloqueado}"
+                )
             }
             archivoCsv.writeText(lineasCsv.joinToString("\n"))
             ultimoError = null
@@ -234,8 +248,7 @@ class GestorUsuarios {
                 .mapNotNull { linea ->
                     try {
                         val partes = linea.split(";")
-                        // dividido en partes para leer
-                        if (partes.size >= 8) {
+                        if (partes.size >= 9) {
                             UsuarioGuardado(
                                 nombre = partes[0],
                                 password = partes[1],
@@ -247,7 +260,8 @@ class GestorUsuarios {
                                 rondaMaxima = partes.getOrNull(7)?.toIntOrNull()?.coerceAtLeast(1) ?: 1,
                                 pociones = partes.getOrNull(8)?.toIntOrNull()?.coerceAtLeast(0) ?: 0,
                                 tripleTDesbloqueado = partes.getOrNull(9)?.toBooleanStrictOrNull() ?: (partes[2] == "Triple T"),
-                                RanaDiosDesbloqueado = partes.getOrNull(10)?.toBooleanStrictOrNull() ?: (partes[2] == "Rana dios")
+                                RanaDiosDesbloqueado = partes.getOrNull(10)?.toBooleanStrictOrNull() ?: (partes[2] == "Rana dios"),
+                                JOJOPearlDesbloqueado = partes.getOrNull(11)?.toBooleanStrictOrNull() ?: (partes[2] == "JOJO Pearl")
                             )
                         } else {
                             println("AVISO: linea mal puesta en el csv: $linea")
@@ -284,9 +298,13 @@ class GestorUsuarios {
             val tipo = object : TypeToken<List<UsuarioGuardado>>() {}.type
             val listaUsuarios: List<UsuarioGuardado> = gson.fromJson(textoJson, tipo) ?: emptyList()
 
-            val lineasCsv = mutableListOf("nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado")
+            val lineasCsv = mutableListOf(
+                "nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado;JOJOPearlDesbloqueado"
+            )
             for (u in listaUsuarios) {
-                lineasCsv.add("${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado}")
+                lineasCsv.add(
+                    "${u.nombre};${u.password};${u.rol};${u.nivel};${u.oro};${u.dano};${u.vidaMaxima};${u.rondaMaxima};${u.pociones};${u.tripleTDesbloqueado};${u.RanaDiosDesbloqueado};${u.JOJOPearlDesbloqueado}"
+                )
             }
 
             val archivoDestino = File(rutaSalidaCsv)

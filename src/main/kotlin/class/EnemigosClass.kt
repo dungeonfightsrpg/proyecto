@@ -37,7 +37,7 @@ class Zombi(ronda: Int = 1) : EnemigosClass(
     nombre = "Zombi",
     vida = (16..19).random(),
     dano = 5,
-    recompensaOro = (8..9).random(),
+    recompensaOro = (7..8).random(),
     frase = "GRR GRRR"
 )
 
@@ -163,7 +163,7 @@ class GargolaMaldita(ronda: Int = 1) : EnemigosClass(
     nombre = "Gargola Malditar",
     vida = (50..52).random(),
     dano = (10..11).random(),
-    recompensaOro = (10..19).random(),
+    recompensaOro = (10..15).random(),
     frase = "Maldicion"
 )
 class AventureroNovato(ronda: Int = 1) : EnemigosClass(
@@ -194,6 +194,21 @@ class Lamuerte(ronda: Int = 1) : EnemigosClass(
     recompensaOro = (60..65).random(),
     frase = "Eres el siguiente"
 )
+class duendeSaqueador(ronda: Int = 1) : EnemigosClass(
+    nombre = "Duende saqueador",
+    vida = (15..16).random(),
+    dano = (4..6).random(),
+    recompensaOro = (4..10).random(),
+    frase = "Te voy a robar"
+)
+class sharknado(ronda: Int = 1) : EnemigosClass(
+    nombre = "Sharknado",
+    vida = (110..120).random(),
+    dano = (28..32).random(),
+    recompensaOro = (4..10).random(),
+    frase = "Tormenta de tiburones"
+)
+
 
 
 
@@ -201,7 +216,7 @@ class Lamuerte(ronda: Int = 1) : EnemigosClass(
 
 
 fun crearEnemigoAleatorio(ronda: Int = 1): EnemigosClass {
-    return when ((1..12).random()) {
+    return when ((1..13).random()) {
         1 -> Esqueleto(ronda)
         2 -> Zombi(ronda)
         3 -> DuendeIgnifugo(ronda)
@@ -213,11 +228,12 @@ fun crearEnemigoAleatorio(ronda: Int = 1): EnemigosClass {
         10 -> AventureroNovato(ronda)
         11 -> DuendeTonto(ronda)
         12 -> EspejoMaldito(ronda)
+        13 -> duendeSaqueador(ronda)
         else -> DuendeTonto(ronda)
     }
 }
 fun crearEnemigoRondaAlta(ronda: Int = 1): EnemigosClass {
-    return when ((1..18).random()) {
+    return when ((1..21).random()) {
         1 -> Esqueleto(ronda)
         2 -> Zombi(ronda)
         3 -> DuendeIgnifugo(ronda)
@@ -237,11 +253,12 @@ fun crearEnemigoRondaAlta(ronda: Int = 1): EnemigosClass {
         18 -> GargolaMaldita(ronda)
         19 -> DuendeTonto(ronda)
         20 -> EspejoMaldito(ronda)
+        21 -> duendeSaqueador(ronda)
         else -> DuendeTonto(ronda)
     }
 }
 fun crearEnemigoRondaMuyAlta(ronda: Int = 1): EnemigosClass {
-    return when ((1..16).random()) {
+    return when ((1..17).random()) {
         1 -> DuendeIgnifugo(ronda)
         2-> PrincipeDiablo(ronda)
         3-> Minotauro(ronda)
@@ -257,6 +274,7 @@ fun crearEnemigoRondaMuyAlta(ronda: Int = 1): EnemigosClass {
         14 -> AventureroExperimentadoMaldito(ronda)
         15 -> jojoElMaldito(ronda)
         16 -> Lamuerte(ronda)
+        17 -> sharknado(ronda)
         else -> DuendeTonto(ronda)
     }
 }

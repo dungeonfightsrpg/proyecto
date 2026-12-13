@@ -10,7 +10,8 @@
     "rondaMaxima": 0,
     "pociones": 0,
     "tripleTDesbloqueado": false,
-    "RanaDiosDesbloqueado": false
+    "RanaDiosDesbloqueado": false,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "Igor",
@@ -23,7 +24,8 @@
     "rondaMaxima": 40,
     "pociones": 21,
     "tripleTDesbloqueado": true,
-    "RanaDiosDesbloqueado": false
+    "RanaDiosDesbloqueado": false,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "Jordi",
@@ -36,7 +38,8 @@
     "rondaMaxima": 55,
     "pociones": 0,
     "tripleTDesbloqueado": false,
-    "RanaDiosDesbloqueado": false
+    "RanaDiosDesbloqueado": false,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "joel",
@@ -49,7 +52,8 @@
     "rondaMaxima": 1,
     "pociones": 0,
     "tripleTDesbloqueado": false,
-    "RanaDiosDesbloqueado": false
+    "RanaDiosDesbloqueado": false,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "Igor2",
@@ -62,7 +66,8 @@
     "rondaMaxima": 3,
     "pociones": 0,
     "tripleTDesbloqueado": false,
-    "RanaDiosDesbloqueado": false
+    "RanaDiosDesbloqueado": false,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "Igor3",
@@ -75,7 +80,8 @@
     "rondaMaxima": 6,
     "pociones": 0,
     "tripleTDesbloqueado": false,
-    "RanaDiosDesbloqueado": false
+    "RanaDiosDesbloqueado": false,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "Bocata",
@@ -88,7 +94,8 @@
     "rondaMaxima": 22,
     "pociones": 0,
     "tripleTDesbloqueado": true,
-    "RanaDiosDesbloqueado": false
+    "RanaDiosDesbloqueado": false,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "Igor9",
@@ -101,7 +108,8 @@
     "rondaMaxima": 9,
     "pociones": 1,
     "tripleTDesbloqueado": true,
-    "RanaDiosDesbloqueado": false
+    "RanaDiosDesbloqueado": false,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "Igor8",
@@ -114,7 +122,8 @@
     "rondaMaxima": 5,
     "pociones": 0,
     "tripleTDesbloqueado": false,
-    "RanaDiosDesbloqueado": false
+    "RanaDiosDesbloqueado": false,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "123456",
@@ -127,7 +136,8 @@
     "rondaMaxima": 108,
     "pociones": 0,
     "tripleTDesbloqueado": true,
-    "RanaDiosDesbloqueado": true
+    "RanaDiosDesbloqueado": true,
+    "JOJOPearlDesbloqueado": false
   },
   {
     "nombre": "prueba1",
@@ -140,6 +150,7 @@
     "rondaMaxima": 50,
     "pociones": 0,
     "tripleTDesbloqueado": true,
-    "RanaDiosDesbloqueado": true
+    "RanaDiosDesbloqueado": true,
+    "JOJOPearlDesbloqueado": false
   }
 ]

@@ -3,6 +3,7 @@ package controllers
 import `class`.Caballero
 import `class`.EnemigosClass
 import `class`.GestorCombateJefe
+import `class`.JOJOPearl
 import `class`.RanaDios
 import `class`.TripleT
 import `class`.jugadoresClass
@@ -111,9 +112,9 @@ class CombateJefeController {
             50 -> Triple(
                 crearEnemigoJefe(
                     nombreJefe = "Rey de la isla MR. J",
-                    vida = 400,
-                    dano = (50..55).random(),
-                    oro = 325,
+                    vida = 500,
+                    dano = (60..65).random(),
+                    oro = 350,
                     frase = "No te va a gustar lo que va a pasar, nadie sale de mi isla"
                 ),
                 "/assets/Caracters/ReyDeLaIslaMRJ.png",
@@ -253,9 +254,11 @@ class CombateJefeController {
     private fun cargarImagenJugador() {
         val esTripleT = jugador is TripleT || jugador.rol.equals("Triple T", ignoreCase = true)
         val esRanaDios = jugador is RanaDios || jugador.rol.equals("Rana dios", ignoreCase = true)
+        val esJOJOPearl = jugador is JOJOPearl || jugador.rol.equals("JOJO Pearl", ignoreCase = true)
         val ruta = when {
             esTripleT -> "/assets/Caracters/tripleT.png"
             esRanaDios -> "/assets/Caracters/RanaDios.png"
+            esJOJOPearl -> "/assets/Caracters/JOJOPearl.png"
             else -> "/assets/Caracters/Caballeroatras.png"
         }
 

@@ -15,6 +15,7 @@ import `class`.Esqueleto
 import `class`.GargolaMaldita
 import `class`.GestorCombate
 import `class`.HombreRata
+import `class`.JOJOPearl
 import `class`.Lamuerte
 import `class`.Minotauro
 import `class`.NigromanteEsqueletico
@@ -25,9 +26,11 @@ import `class`.RanaDios
 import `class`.TomElChocolatero
 import `class`.Vampiro
 import `class`.Zombi
+import `class`.duendeSaqueador
 import `class`.jojoElMaldito
 import `class`.jugadoresClass
 import `class`.rubenMogger
+import `class`.sharknado
 import `class`.spikeLiso
 import datos.GestorUsuarios
 import datos.SesionJuego
@@ -192,11 +195,15 @@ class OleadasController {
         //creo las variables para ver que personaje tiene seleccionado el jugador
         val esTripleT = jugador is TripleT || jugador.rol.equals("Triple T", ignoreCase = true)
         val esRanaDios = jugador is RanaDios || jugador.rol.equals("Rana dios", ignoreCase = true)
+        val esJOJOPearl = jugador is JOJOPearl || jugador.rol.equals("JOJO Pearl", ignoreCase = true)
         //cargo la imagen segun cual personake tenga el jugador elegido
         val ruta = if (esTripleT) {
             "/assets/Caracters/tripleT.png"
         } else if (esRanaDios){
             "/assets/Caracters/RanaDios.png"
+        }
+        else if (esJOJOPearl){
+            "/assets/Caracters/JOJOPearl.png"
         }
         else {
             "/assets/Caracters/Caballeroatras.png"
@@ -231,7 +238,9 @@ class OleadasController {
             is AventureroExperimentadoMaldito -> "/assets/Caracters/AventureroExperimentadoMaldito.png"
             is jojoElMaldito -> "/assets/Caracters/JOJOElMaldito.png"
             is Lamuerte -> "/assets/Caracters/lamuerte.png"
-            else -> "/assets/Caracters/esqueleto.png"
+            is duendeSaqueador -> "/assets/Caracters/duendeSaqueador.png"
+            is sharknado -> "/assets/Caracters/sharknado.png"
+            else -> "/assets/Caracters/sharkNado.png"
         }
         val url = javaClass.getResource(ruta) ?: javaClass.getResource("/assets/Caracters/esqueleto.png")
         if (url == null) {

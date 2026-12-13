@@ -1,12 +1,12 @@
-nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado
-HOLA;igor;Caballero;0;0;0;0;0;0;false;false
-Igor;Igor;Triple T;107;432;130;158;40;21;true;false
-Jordi;EwnizEv5;Caballero;201;2090;207;220;55;0;false;false
-joel;12345;Caballero;1;0;7;20;1;0;false;false
-Igor2;Igor2;Caballero;3;76;9;22;3;0;false;false
-Igor3;Igor3;Caballero;9;95;16;30;6;0;false;false
-Bocata;Bocata;Triple T;49;660;61;81;22;0;true;false
-Igor9;Igor9;Triple T;32;496;36;66;9;1;true;false
-Igor8;Igor8;Caballero;10;58;14;34;5;0;false;false
-123456;123456;Rana dios;824;13309;360;450;108;0;true;true
-prueba1;prueba1;Rana dios;89;3878;113;168;50;0;true;true
+nombre;password;rol;nivel;oro;dano;vidaMaxima;rondaMaxima;pociones;tripleTDesbloqueado;RanaDiosDesbloqueado;JOJOPearlDesbloqueado
+HOLA;igor;Caballero;0;0;0;0;0;0;false;false;false
+Igor;Igor;Triple T;107;432;130;158;40;21;true;false;false
+Jordi;EwnizEv5;Caballero;201;2090;207;220;55;0;false;false;false
+joel;12345;Caballero;1;0;7;20;1;0;false;false;false
+Igor2;Igor2;Caballero;3;76;9;22;3;0;false;false;false
+Igor3;Igor3;Caballero;9;95;16;30;6;0;false;false;false
+Bocata;Bocata;Triple T;49;660;61;81;22;0;true;false;false
+Igor9;Igor9;Triple T;32;496;36;66;9;1;true;false;false
+Igor8;Igor8;Caballero;10;58;14;34;5;0;false;false;false
+123456;123456;Rana dios;824;13309;360;450;108;0;true;true;false
+prueba1;prueba1;Rana dios;89;3878;113;168;50;0;true;true;false
